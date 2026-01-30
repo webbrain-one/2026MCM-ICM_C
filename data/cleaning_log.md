@@ -25,3 +25,9 @@
 - row 2 | Evander Holyfield | week4_judge1_score: 0 -> nan | 理由: 0分视为“未评分/未出场”
 - row 2 | Evander Holyfield | week4_judge2_score: 0 -> nan | 理由: 0分视为“未评分/未出场”
 - row 204 | Diana Nyad | exit_week: 由分数推断可能为1 -> 2 | 理由: results 显式给出 Eliminated Week 2
+- 
+- [2026-01-30] Modeling-time cleaning additions (Plan A):
+- Rule R9 | field: ballroom_partner | issue: parenthetical notes or multiple names ("/", "(week 9)") | action: remove parentheses, split on "/" and keep primary name; add pro_switch_flag | rows affected: 66
+- Examples:
+- row 517 | ballroom_partner: "Alan Bersten (Rashad Jennings week 9)" -> "Alan Bersten"
+- row 588 | ballroom_partner: "Emma Slater/Kaitlyn Bristowe (week 9)" -> "Emma Slater"

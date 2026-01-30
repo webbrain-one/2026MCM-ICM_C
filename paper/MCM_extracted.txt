@@ -1,0 +1,152 @@
+
+===== PAGE 1 =====
+Problem Chosen
+C
+2026
+MCM/ICM
+Summary Sheet
+Team Control Number
+2627351
+Behind the Ballroom Scores: Reconstructing Fan Voting
+and Designing Fairer Rules for DWTS
+Summary
+Firstly,
+Secondly,
+Thirdly,
+Finally,
+Keywords: keyword1, keyword2, keyword3
+===== PAGE 2 =====
+T eam # 2627351 Page 1 of 7
+Contents
+1 Introduction 2
+1.1 Problem Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.2 Restatement of the Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.3 Data Cleaning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.4 Our Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+2 Assumptions 3
+3 Notations 3
+4 Model I 4
+4.1 Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4.2 Prediction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5 Model II 4
+5.1 Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5.2 prediction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+6 Model III 4
+6.1 Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+6.2 Prediction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+6.3 Stay tuned . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+7 Model Sensitivity Analysis 4
+8 Evaluate of the Mode 4
+9 Strengths and weaknesses 4
+9.1 Strengths . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+9.2 Weaknesses And Further discussions . . . . . . . . . . . . . . . . . . . . . . . . . 4
+9.3 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Appendices 6
+===== PAGE 3 =====
+T eam # 2627351 Page 2 of 7
+1 Introduction
+1.1 Problem Background
+Dancing with the Stars is a long-running competition in which judges assign performance
+scores and viewers cast votes that jointly determine weekly eliminations and the season champion.
+Becausefanvotetotalsarenotpubliclyreleased,itisdifficultfortheaudiencetounderstandorverify
+whycertaincontestantsadvance,especiallywhenpopularityandtechnicalqualitypointtodifferent
+outcomes. Pastdisputesandrepeatedruleadjustmentsinhowscoresandvotesarecombinedshow
+that small changes in the aggregation method can substantially alter eliminations and perceived
+fairness. Using the provided season-by-week judging data and contestant information, data-driven
+modeling can infer the hidden fan-vote signal, compare alternative combining rules, and support
+the design of a more fair and transparent system that still preserves audience engagement.
+1.2 Restatement of the Problem
+We need to analyze the data provided by DWTS and answer the following questions:
+•Task1Estimate weekly Fan Votes for Contestants
+Build a model to estimate each contestant’s weekly intensity and count of fan votes; test
+whether the resulting rankings match eliminations using a consistency metric; quantify the
+uncertainty and how it varies by contestant/week.
+•Task2EstimateVotingReplicationResultsandCompareTwoOfficialMergingMechanisms
+Combine estimated votes with judges’ scores to simulate both official methods for every
+season; compare eliminations,final rankings and relative “fan-bias”; run controversy case
+studies and assess adding a judges’ bottom-two decision; recommend a future rule.
+•Task3AnalyzetheImpactofProfessionalDancersandContestantCharacteristicsonScores
+and Votes
+Using full data, model how pro dancers and celebrity traits affect outcomes; compare their
+impacts on judges’ scores versus fan votes.
+•Task4Design and Argue for New Rules improving the value of fairness or entertainment
+Proposeanewweeklyeliminationrulemixingjudges’scoresandfanvotes; justifyimprove-
+ments with data-driven metrics and adoption rationale.
+1.3 Data Cleaning
+Observing the provided data,some problems and corresponding processing are foumd as
+follows.
+1.4 Our Work
+figure
+===== PAGE 4 =====
+T eam # 2627351 Page 3 of 7
+2 Assumptions
+To simplify our modeling framework while retaining the essential mechanisms of the compe-
+tition, we make the following assumptions. Each assumption will be revisited where it is used.
+•Assumption1The competition format and the vote–judge aggregation rule are stable within
+each season, and eliminations follow the stated mechanism with ties resolved consistently.
+•Assumption2After cleaning, the dataset is reliable and internally consistent; judge-score
+zeros are post-elimination placeholders treated as missing, and missing judge entries reflect
+format or schedule differences rather than true zeros.
+•Assumption3Weekly fan support is represented by nonnegative relative vote shares that
+sum to one across all active contestants in the same week; within each week, a higher share
+indicates stronger audience support.
+•Assumption4Judge evaluations provide an informative signal that is comparable within the
+sameweekafternormalization;cross-weekcomparisonsrelyprimarilyonwithin-weekranks
+or percentiles due to possible score-scale shifts.
+•Assumption5The inverse problem may admit multiple fan-vote allocations consistent with
+observed eliminations; therefore, we report uncertainty using credible intervals or entropy
+rather than claiming a unique true vote total.
+3 Notations
+Table 1: The List of Notation
+Notation Significance
+AStay tuned
+BStay tuned
+CStay tuned
+DStay tuned
+EStay tuned
+FStay tuned
+===== PAGE 5 =====
+T eam # 2627351 Page 4 of 7
+4 Model I
+4.1 Description
+4.2 Prediction
+5 Model II
+5.1 Description
+5.2 prediction
+6 Model III
+6.1 Description
+6.2 Prediction
+6.2.1 more questions
+6.3 Stay tuned
+7 Model Sensitivity Analysis
+8 Evaluate of the Mode
+9 Strengths and weaknesses
+9.1 Strengths
+1.
+2.
+3.
+9.2 Weaknesses And Further discussions
+1.
+2.
+3.
+9.3 Conclusion
+References
+Memorandum
+To:DWTS producer
+From:MCM Team 2627351
+===== PAGE 6 =====
+T eam # 2627351 Page 5 of 7
+Subject:Recommendations and proposed solutions based on judges and fan votes
+Date:January 30, 2026
+Dear Madam or Sir,
+This is a memorandum.
+Sincerely,
+Team 2627351
+===== PAGE 7 =====
+T eam # 2627351 Page 6 of 7
+Appendices
+A
+B
+===== PAGE 8 =====
+T eam # 2627351 Page 7 of 7
+Report on Use of AI

@@ -1,0 +1,70 @@
+% Model I (Task 1) description: insert under \section{Model I} -> \subsection{Description}
+\subsection{Description}
+
+\textbf{Goal.} Because true fan votes are unobserved, Model~I infers weekly fan-vote shares by combining
+(i) judge information and (ii) observed elimination outcomes. The model outputs both a \emph{point estimate}
+(Model~B) and a \emph{feasible interval} (Model~A) for each contestant's vote share.
+
+\textbf{Workflow.}
+\begin{enumerate}
+    \item Build weekly active sets $\mathcal{A}_{s,t}$ and elimination sets $\mathcal{E}_{s,t}$ from the cleaned data.
+    \item Convert judge scores into a unified judge signal $J_{i,s,t}$ using within-week standardization and
+    a temperature-scaled softmax.
+    \item \textbf{Model B (likelihood-based point estimate).} Estimate $\hat p_{i,s,t}$ by maximizing an
+    elimination likelihood derived from a soft-ranking rule (Plackett--Luce for multi-elimination weeks),
+    with a bottom-2 judge-save approximation for modern seasons.
+    \item \textbf{Model A (constraint-based interval).} Translate the statement ``eliminated contestants must be
+    among the weakest'' into linear inequalities on $p_{i,s,t}$, solve for feasible bounds $[L_{i,s,t},U_{i,s,t}]$ on
+    the simplex, and apply temporal smoothing using $\delta_{\text{smooth}}$ and $\delta_{\text{start}}$.
+\end{enumerate}
+
+\paragraph{Judge signal.} Let $g_{i,s,t}$ be the total judge score for contestant $i$ in week $(s,t)$ among active
+contestants. We standardize within the week and apply a temperature softmax to obtain
+\begin{equation}
+J_{i,s,t} = \frac{\exp(\tilde g_{i,s,t}/T_J)}{\sum_{k\in\mathcal{A}_{s,t}} \exp(\tilde g_{k,s,t}/T_J)},
+\end{equation}
+where $\tilde g$ is the z-score of $g$ and $T_J>0$ controls sharpness.
+
+\paragraph{Combined score.} Fan share $p_{i,s,t}$ and judge signal are combined as
+\begin{equation}
+C_{i,s,t} = W\,J_{i,s,t} + (1-W)\,p_{i,s,t}, \qquad 0<W<1.
+\end{equation}
+
+\paragraph{Model B: likelihood-based point estimate.}
+We parameterize fan support by a latent popularity $z_{i,t}$ and week effect $\tau_t$:
+\begin{equation}
+\hat p_{i,s,t} = \frac{\exp(\tau_t z_{i,t})}{\sum_{k\in\mathcal{A}_{s,t}} \exp(\tau_t z_{k,t})}, \qquad \tau_t=\exp(\eta_t).
+\end{equation}
+Eliminations are modeled as being more likely for lower combined scores. Define risk weights
+\begin{equation}
+\omega_{i,s,t} = \exp\{-\kappa\, C_{i,s,t}\},\quad \kappa>0.
+\end{equation}
+For weeks with multiple eliminations, the elimination order $(e_1,\ldots,e_m)$ follows a Plackett--Luce
+likelihood:
+\begin{equation}
+\mathbb{P}(e_1,\ldots,e_m) = \prod_{r=1}^{m} \frac{\omega_{e_r}}{\sum_{k\in\mathcal{R}_r} \omega_k},
+\end{equation}
+where $\mathcal{R}_r$ is the remaining active set before the $r$-th elimination. For modern seasons with
+``bottom-2 then judge save,'' we approximate the process by sampling a bottom-2 pair using $\omega$ and
+then applying a near-deterministic judge decision using $J_{i,s,t}$.
+The point estimate $\hat p_{i,s,t}$ is obtained by maximizing the log-likelihood with an $\ell_2$ temporal
+smoothness penalty on $z_{i,t}$ across weeks.
+
+\paragraph{Model A: constraint-based interval.}
+For a single eliminated contestant $e$ and any non-eliminated contestant $r$ in the same week,
+\begin{equation}
+C_{e,s,t} \le C_{r,s,t} \;\Rightarrow\; p_{e,s,t} - p_{r,s,t} \le \frac{W}{1-W}\,(J_{r,s,t}-J_{e,s,t}).
+\end{equation}
+All feasible fan-vote vectors satisfy
+\begin{equation}
+ p\ge 0,\quad \sum_i p_i = 1,\quad A p \le b.
+\end{equation}
+We compute bounds for each contestant via linear programs:
+\begin{equation}
+L_{i,s,t} = \min p_{i,s,t},\qquad U_{i,s,t} = \max p_{i,s,t},\quad \text{s.t. constraints above.}
+\end{equation}
+To encourage temporal stability, if a previous-week estimate exists we intersect with
+\begin{equation}
+[L_{i,s,t},U_{i,s,t}]\;\leftarrow\;[L_{i,s,t},U_{i,s,t}]\cap[\hat p^{B}_{i,s,t-1}-\delta_{\text{smooth}},\ \hat p^{B}_{i,s,t-1}+\delta_{\text{smooth}}],
+\end{equation}
+and use a wider initialization window $\hat p^{B}_{i,s,t}\pm\delta_{\text{start}}$ when no prior week exists.

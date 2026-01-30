@@ -1,0 +1,41 @@
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\linewidth,
+  height=0.90\linewidth,
+  xbar,
+  xlabel={Pro random effect (Judges)},
+  ytick=data,
+  symbolic y coords={Keo Motsepe,Lacey Schwimmer,Edyta Sliwinska,Chelsie Hightower,Britt Stewart,Emma Slater,Anna Trebunskaya,Peta Murgatroyd,Karina Smirnoff,Sharna Burgess,Jonathan Roberts,Witney Carson,Cheryl Burke,Kym Johnson,Maksim Chmerkoskiy,Sasha Farber,Artem Chigvintsev,Mark Ballas,Valentin Chmerkovskiy,Derek Hough},
+  y dir=reverse,
+  tick align=outside,
+  axis lines=left,
+  grid=major,
+  grid style={line width=.1pt, draw=gray!20},
+  title={Pro Random Effects (Judges), n\_pro \ge 20},
+  title style={font=\small}
+]
+\addplot[fill=blue!40, draw=blue!60] coordinates {
+(-0.278516,{Keo Motsepe})
+(-0.175161,{Lacey Schwimmer})
+(-0.144495,{Edyta Sliwinska})
+(-0.135954,{Chelsie Hightower})
+(-0.132887,{Britt Stewart})
+(-0.098611,{Emma Slater})
+(-0.095361,{Anna Trebunskaya})
+(-0.082722,{Peta Murgatroyd})
+(-0.076586,{Karina Smirnoff})
+(-0.072657,{Sharna Burgess})
+(0.079429,{Jonathan Roberts})
+(0.126454,{Witney Carson})
+(0.128318,{Cheryl Burke})
+(0.170157,{Kym Johnson})
+(0.181848,{Maksim Chmerkoskiy})
+(0.211053,{Sasha Farber})
+(0.214991,{Artem Chigvintsev})
+(0.230795,{Mark Ballas})
+(0.254627,{Valentin Chmerkovskiy})
+(0.632499,{Derek Hough})
+};
+\end{axis}
+\end{tikzpicture}

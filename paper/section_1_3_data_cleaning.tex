@@ -1,0 +1,33 @@
+% Data Cleaning section (insert into Introduction)
+\subsection{Data Cleaning}
+
+Observing the provided data, several issues and corresponding treatments were identified. We removed
+leading/trailing whitespace in text fields, normalized a misspelled category
+(\texttt{Beauty Pagent} $\rightarrow$ \texttt{Beauty Pageant}), and treated judge-score zeros as
+missing values while retaining a \texttt{zero\_placeholder} flag. We further parsed the
+\texttt{results} field into structured variables (\texttt{status}, \texttt{exit\_week},
+\texttt{exit\_week\_inferred}) and reshaped weekly judge scores to a long format for modeling.
+After cleaning, the dataset changed from $421\times53$ to $421\times57$ with no duplicate rows.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.10\linewidth}
+                >{\raggedright\arraybackslash}p{0.24\linewidth}
+                >{\raggedright\arraybackslash}X
+                >{\raggedright\arraybackslash}X}
+\toprule
+Row & Field & Original & Cleaned \\
+\midrule
+42  & \texttt{celebrity\_name} & Floyd Mayweather Jr. [space] & Floyd Mayweather Jr. \\
+32  & \texttt{celebrity\_industry} & Beauty Pagent & Beauty Pageant \\
+2   & \texttt{week4\_judge1\_score} & 0 & NaN \\
+2   & \texttt{week4\_judge2\_score} & 0 & NaN \\
+204 & \texttt{exit\_week} & 1 (inferred) & 2 (from results text) \\
+\bottomrule
+\end{tabularx}
+\caption{Representative corrections in data cleaning.}
+\label{tab:data_cleaning}
+\end{table}
