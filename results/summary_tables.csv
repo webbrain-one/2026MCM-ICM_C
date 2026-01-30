@@ -1,0 +1,13 @@
+model,metric,value,n_weeks_used
+A_feasibility,feasibility_rate,0.9659090909090909,264
+A_feasibility,feasibility_non_withdrew,1.0,255
+A_constraint,constraint_satisfaction,0.9882352941176471,255
+B,consistency_rate,0.9772727272727273,264
+A_smooth,delta_smooth,0.06185867719873987,264
+A_smooth,delta_start,0.07804832600283626,264
+A_smooth,smooth_conflict_rate,0.00046425255338904364,264
+A_smooth,smooth_conflict_prev_rate,0.00046425255338904364,264
+A_smooth,smooth_conflict_init_rate,0.0,264
+A_interval,avg_width,0.12724851391362246,255
+A_interval,median_width,0.12371735439747975,255
+B_entropy,avg_entropy,1.9617224559895796,264
