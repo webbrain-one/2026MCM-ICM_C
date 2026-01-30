@@ -1,39 +1,53 @@
-﻿# 2026 MCM/ICM C 题项目
+# 2026 MCM/ICM Problem C �� DWTS Judges vs Fans
 
-这是我们队伍 2026 美赛（MCM/ICM）C 题的项目仓库，用于协作、归档与交付。
+This repository contains the full workflow for our 2026 MCM/ICM Problem C solution:
+- data cleaning and audit
+- fan vote reconstruction
+- mixed?effects modeling (pros + celebrity traits)
+- figures/tables for the paper
 
-## 快速导航（待补充）
-- 论文/报告：
-- 代码：
-- 数据：
-- 图表/结果：
-- 参考资料：
+## Quick start
+1) Run the main pipeline (reproducible outputs):
 
-## 目录规划（按需创建）
-- `paper/`：论文与说明文档
-- `src/`：模型与实验代码
-- `data/`：原始与处理后的数据
-- `figures/`：图表与可视化输出
-- `results/`：实验结果与中间产物
-- `docs/`：思路记录、会议纪要等
+   python main.py
 
-> 若目录暂不存在，请按需创建，并在目录内补充简要说明。
+2) Outputs are written to:
+- results/ (tables, metrics)
+- figures/ (TikZ figures)
+- model_report.md (method + metrics summary)
+- final_run/ (self?contained runnable copy)
 
-## 使用说明（待补充）
-- 环境与依赖：若有 `requirements.txt` 或 `environment.yml`，请在此说明安装与运行方式
-- 运行入口：如 `python src/main.py` 或 `make run`
+## Repository layout
+- paper/ : LaTeX sections and final report
+- data/ : cleaned data + cleaning logs
+- results/ : model outputs and summary tables
+- figures/ : TikZ figures (A1�CA3, etc.)
+- scripts/ : helper scripts
+- src/ : legacy or exploratory code
+- final_run/ : final one?click package for submission
 
-## 协作规范
-- 重要结论与实验过程尽量留痕（`docs/` 或提交记录）
-- 输出文件命名建议包含日期与简要描述（如 `results/2026-01-29_baseline.csv`）
-- 大文件建议使用 Git LFS 或外部存储并在 `docs/` 中记录来源
+## Main modeling outputs
+- Mixed?effects models for judges and fans
+- Fixed effects table: results/modelA_coefficients_std.csv
+- Pro random effects with counts: results/modelA_pro_effects.csv
+- Robustness checks: results/summary_tables_robust.csv
+- QA checks: results/qa_checks.csv
 
-## 待办清单
-- [ ] 确认题目理解与建模方向
-- [ ] 搭建基础目录结构
-- [ ] 记录数据来源与处理流程
-- [ ] 明确实验与报告排期
+## Paper integration
+- Task 4 section: paper/section_4_3_task4_impact.tex
+- TikZ figures: figures/FigA1_coeff_compare_std.tikz, FigA2_pro_effects_J.tikz, FigA3_pro_effects_F.tikz
 
-## 贡献方式
-- 每个任务使用独立分支，合并前通过 PR 进行自查
-- PR 描述应包含：变更内容、影响范围、验证方式
+### Overleaf note
+If you are using Overleaf without a figures/ folder, move the TikZ files to the project root and update inputs like:
+
+  \input{FigA1_coeff_compare_std.tikz}
+
+(Already supported in paper/section_4_3_task4_impact.tex.)
+
+## Reproducibility
+- Random seed set in main.py
+- All transformations logged in data/cleaning_log.md
+- Summary metrics in results/summary_tables.csv
+
+## Contact / Team
+Team 2627351
