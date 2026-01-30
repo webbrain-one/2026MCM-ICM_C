@@ -3,9 +3,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 CLEAN_PATH = BASE_DIR / 'cleaned_data.csv'
+LONG_PATH = BASE_DIR / 'cleaned_long_weekly.csv'
 REPORT_PATH = BASE_DIR / 'data_audit_report.md'
 
 clean = pd.read_csv(CLEAN_PATH)
+long_df = pd.read_csv(LONG_PATH)
 
 lines = []
 lines.append('# data_audit_report')
@@ -64,6 +66,29 @@ lines.append(f'- season 内 placement 非唯一或起点非1: {len(issue)} 个se
 missing_state_non_us = clean[clean['celebrity_homecountry/region'] != 'United States']['celebrity_homestate'].isna().mean()
 missing_state_us = clean[clean['celebrity_homecountry/region'] == 'United States']['celebrity_homestate'].isna().mean()
 lines.append(f'- homestate 缺失率: 非美国 {missing_state_non_us:.3f}, 美国 {missing_state_us:.3f}')
+lines.append('')
+
+lines.append('## 结构化字段检查')
+lines.append('')
+status_counts = clean['status'].value_counts(dropna=False)
+lines.append('| status | 计数 |')
+lines.append('|---|---:|')
+for k, v in status_counts.items():
+    lines.append(f'| {k} | {int(v)} |')
+lines.append('')
+
+exit_missing = clean['exit_week'].isna().mean()
+lines.append(f'- exit_week 缺失率: {exit_missing:.3f}')
+lines.append(f"- exit_week_inferred=1: {int(clean['exit_week_inferred'].sum())}")
+lines.append(f"- zero_placeholder=1: {int(clean['zero_placeholder'].sum())}")
+lines.append('')
+
+lines.append('## 长表审计')
+lines.append('')
+lines.append(f'- long_rows_cols: {long_df.shape[0]} x {long_df.shape[1]}')
+lines.append(f"- long_active_rate: {long_df['active'].mean():.3f}")
+lines.append(f"- long_judge_total_na_rate: {long_df['judge_total'].isna().mean():.3f}")
+lines.append(f"- long_zero_placeholder_rate: {long_df['zero_placeholder'].mean():.3f}")
 lines.append('')
 
 lines.append('## 关键统计量')
