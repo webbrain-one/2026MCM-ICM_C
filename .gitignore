@@ -1,3 +1,14 @@
 outputs/
 __pycache__/, .venv/, .ipynb_checkpoints/
 *.log, *.aux, *.synctex.gz
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.heic
+~$*
