@@ -1,0 +1,14 @@
+Section 7 candidate figures (PDF + PNG previews)
+
+01 sec7_fig01_tradeoff
+02 sec7_fig02_param_heatmap
+03 sec7_fig03_summary_bar
+04 sec7_fig04_season_metrics
+05 sec7_fig05_delta_rho_box
+06 sec7_fig06_fii_by_week
+07 sec7_fig07_delta_rho_hist
+08 sec7_fig08_change_by_week
+09 sec7_fig09_rescue_vs_change
+10 sec7_fig10_delta_rho_vs_change
+11 sec7_fig11_rescue_by_week
+12 sec7_fig12_score_heatmap

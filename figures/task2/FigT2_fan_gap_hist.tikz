@@ -1,0 +1,64 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.52000,0.78000,0.68000}%
+\definecolor{mycolor2}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=5.2in,
+height=3.185in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=-0.00251000000000001,
+xmax=0.27271,
+tick align=outside,
+xlabel={Fan Vote Gap (rank victim - pct victim)},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=14,
+ylabel={Count},
+axis background/.style={fill=white},
+title style={font=\color{mycolor2}},
+title={Fan Vote Gap in Conflict Weeks},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot[ybar interval, fill=mycolor1, fill opacity=0.6, area legend] table[row sep=crcr] {%
+x	y\\
+0.01	4\\
+0.0239	13\\
+0.0378	11\\
+0.0517	8\\
+0.0656	3\\
+0.0795	1\\
+0.0934	2\\
+0.1073	2\\
+0.1212	1\\
+0.1351	1\\
+0.149	3\\
+0.1629	0\\
+0.1768	0\\
+0.1907	0\\
+0.2046	0\\
+0.2185	0\\
+0.2324	0\\
+0.2463	1\\
+0.2602	1\\
+};
+\end{axis}
+\end{tikzpicture}%

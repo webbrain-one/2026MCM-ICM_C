@@ -1,0 +1,39 @@
+% Notations section with automatic page breaks
+\section{Notations}
+
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.72\linewidth}}
+\caption{The List of Notation}\\
+\toprule
+\rowcolor{HeaderGreen} \textbf{Notation} & \textbf{Significance} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{HeaderGreen} \textbf{Notation} & \textbf{Significance} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+$s$ & Season index. \\
+$t$ & Week index within a season. \\
+$i$ & Contestant index. \\
+$\mathcal{A}_{s,t}$ ($n_{s,t}$) & Active contestant set (and its size) in week $(s,t)$. \\
+$p_{i,s,t}$ & True (unknown) fan-vote share for contestant $i$ in week $(s,t)$, with $\sum_{i\in\mathcal{A}_{s,t}} p_{i,s,t}=1$. \\
+$\hat p_{i,s,t}$ & Model B point estimate of $p_{i,s,t}$. \\
+$J_{i,s,t}$ & Normalized judge signal for contestant $i$ in week $(s,t)$ (standardized and softmaxed). \\
+$W$ & Judge--fan mixing weight in the combined score ($0<W<1$; code: \texttt{W\_JUDGE}). \\
+$C_{i,s,t}$ & Combined score used by the elimination likelihood: $C_{i,s,t}=WJ_{i,s,t}+(1-W)\hat p_{i,s,t}$. \\
+$\mathcal{E}_{s,t}$ & Set of eliminated contestants in week $(s,t)$ (may contain multiple). \\
+$\kappa$ & Temperature (sharpness) in the elimination likelihood (code: \texttt{TEMP\_K}). \\
+$\tau_t$ & Week-specific concentration in Model B softmax, $\tau_t=\exp(\eta_t)$. \\
+$z_{i,t}$ & Latent popularity for contestant $i$ in week $t$ (Model B). \\
+$[L_{i,s,t},\,U_{i,s,t}]$ & Feasible interval for $p_{i,s,t}$ implied by Model A constraints. \\
+$\delta_{\text{smooth}},\,\delta_{\text{start}}$ & Smoothing tolerance and initialization half-width (codes: \texttt{DELTA\_SMOOTH}, \texttt{delta\_start}). \\
+
+\end{longtable}

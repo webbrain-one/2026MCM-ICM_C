@@ -1,0 +1,31 @@
+% Auto-generated candidate figure
+\definecolor{Sec5Blue}{HTML}{2F6DB3}
+\definecolor{Sec5Teal}{HTML}{5FBFA7}
+\definecolor{Sec5Green}{HTML}{2E7D59}
+\definecolor{Sec5Light}{HTML}{CFEAD9}
+\definecolor{Sec5Gray}{HTML}{4D4D4D}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.70\linewidth,
+  height=0.48\linewidth,
+  ybar,
+  bar width=10pt,
+  ylabel={Conflict rate},
+  symbolic x coords={<=6,7-9,10+},
+  xtick=data,
+
+  axis background/.style={fill=white},
+  grid=major,
+  grid style={line width=.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\small},
+
+]
+\addplot+[draw=Sec5Blue, fill=Sec5Teal!30] coordinates {
+(<=6,0.1486)
+(7-9,0.2444)
+(10+,0.1633)
+};
+\end{axis}
+\end{tikzpicture}

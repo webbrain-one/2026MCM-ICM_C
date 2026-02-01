@@ -1,0 +1,5 @@
+model,metric,value
+judge_seasonz,r2_marginal,0.5371199626914765
+judge_seasonz,r2_conditional,0.7190693399015797
+fan_rel_A,r2_marginal,0.06813016817652329
+fan_rel_A,r2_conditional,0.3097499187046699

@@ -1,0 +1,77 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.85098,0.85098,0.85098}%
+\definecolor{mycolor2}{rgb}{0.14902,0.54902,0.86667}%
+\definecolor{mycolor3}{rgb}{0.96078,0.46667,0.16078}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.945in,
+height=3.2in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=0.5,
+xmax=1.5,
+xtick={1},
+xticklabels={{Percent\_Favors\_Fans}},
+tick align=outside,
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=-0.00152061386242415,
+ymax=0.271518009781911,
+ylabel={Fan Vote Gap},
+axis background/.style={fill=white},
+title style={font=\color{mycolor1}},
+title={Fan Vote Gap by Bias Direction},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot [color=mycolor1, dashed, forget plot]
+  table[row sep=crcr]{%
+1	0.0739818870069646\\
+1	0.124563448100282\\
+};
+\addplot [color=mycolor1, dashed, forget plot]
+  table[row sep=crcr]{%
+1	0.0108902326668638\\
+1	0.0328781116061396\\
+};
+\addplot [color=mycolor1, forget plot]
+  table[row sep=crcr]{%
+0.9625	0.124563448100282\\
+1.0375	0.124563448100282\\
+};
+\addplot [color=mycolor1, forget plot]
+  table[row sep=crcr]{%
+0.9625	0.0108902326668638\\
+1.0375	0.0108902326668638\\
+};
+\addplot [color=mycolor2, forget plot]
+  table[row sep=crcr]{%
+0.925	0.0328781116061396\\
+0.925	0.0739818870069646\\
+1.075	0.0739818870069646\\
+1.075	0.0328781116061396\\
+0.925	0.0328781116061396\\
+};
+\addplot [color=mycolor3, forget plot]
+  table[row sep=crcr]{%
+0.925	0.0485636867067436\\
+1.075	0.0485636867067436\\
+};
+\end{axis}
+\end{tikzpicture}%

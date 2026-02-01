@@ -1,0 +1,68 @@
+% Prediction section: Consistency (Task 2) + Certainty (Task 3)
+\subsection{Prediction}
+
+\subsubsection*{Consistency metric (Task 2)}
+We evaluate whether estimated fan votes reproduce weekly eliminations. For each week, the model is
+\emph{consistent} if the observed eliminated contestants are among the lowest combined scores
+$C_{i,s,t}$ (bottom-$k$, where $k$ is the number of eliminations; for modern seasons with a judge save,
+$k=2$). Table~\ref{tab:consistency_summary} summarizes the consistency results.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.38\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\linewidth}}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Value} & \textbf{Weeks} \\
+\midrule
+Model B consistency rate & 0.9773 & 264 \\
+Model A constraint satisfaction & 0.9882 & 255 \\
+Model A feasibility rate & 0.9659 & 264 \\
+Model A feasibility (non-withdrew weeks) & 1.0000 & 255 \\
+\bottomrule
+\end{tabularx}
+\caption{Consistency metrics for Task 2.}
+\label{tab:consistency_summary}
+\end{table}
+
+\paragraph{Figure note.}
+The scatter plots of judge signal versus relative fan share (percent vs. rank seasons) show a
+positive but saturating relationship: higher judge signal tends to imply higher relative fan support,
+while dispersion indicates heterogeneity across contestants and weeks. This supports using a
+soft-ranking likelihood rather than a hard cutoff.
+
+% TikZ figure exported by matlab2tikz (requires pgfplots in main preamble)
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\linewidth}{!}{\input{../figures/Fig_FanVsJudge.tikz}}
+\caption{Judge signal vs. relative fan share (percent vs. rank seasons).}
+\label{fig:fan_vs_judge}
+\end{figure}
+
+\subsubsection*{Certainty metric (Task 3)}
+We quantify certainty using the width of Model A feasible intervals and the entropy of Model B
+vote-share distributions. Interval width measures how tightly elimination constraints pin down
+$p_{i,s,t}$; entropy reflects the concentration of estimated fan support in each week.
+Table~\ref{tab:certainty_summary} reports summary statistics.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\linewidth}}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Value} & \textbf{Weeks} \\
+\midrule
+Model A interval width (mean) & 0.1272 & 255 \\
+Model A interval width (median) & 0.1237 & 255 \\
+Model B entropy (mean) & 1.9617 & 264 \\
+Smoothing bound $\delta_{\text{smooth}}$ & 0.0619 & 264 \\
+Initialization bound $\delta_{\text{start}}$ & 0.0780 & 264 \\
+Smooth-conflict rate & 0.00046 & 264 \\
+\bottomrule
+\end{tabularx}
+\caption{Certainty metrics for Task 3.}
+\label{tab:certainty_summary}
+\end{table}

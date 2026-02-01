@@ -1,0 +1,66 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.20000,0.45000,0.70000}%
+\definecolor{mycolor2}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=5.2in,
+height=3.185in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=-0.673,
+xmax=0.933,
+tick align=outside,
+xlabel={Corr Diff (Percent - Rank)},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=35,
+ylabel={Count},
+axis background/.style={fill=white},
+title style={font=\color{mycolor2}},
+title={Distribution of Fan Bias Gap},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot[ybar interval, fill=mycolor1, fill opacity=0.6, area legend] table[row sep=crcr] {%
+x	y\\
+-0.6	1\\
+-0.527	1\\
+-0.454	5\\
+-0.381	10\\
+-0.308	14\\
+-0.235	24\\
+-0.162	17\\
+-0.089	23\\
+-0.016	32\\
+0.0569999999999999	27\\
+0.13	22\\
+0.203	25\\
+0.276	24\\
+0.349	14\\
+0.422	10\\
+0.495	6\\
+0.568	0\\
+0.641	5\\
+0.714	0\\
+0.787	2\\
+0.86	2\\
+};
+\end{axis}
+\end{tikzpicture}%

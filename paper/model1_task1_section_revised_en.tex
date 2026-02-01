@@ -1,0 +1,69 @@
+\section{Model\ \uppercase\expandafter{\romannumeral 1}: Fan Vote Inference via Feasible-Set and Likelihood Models}\label{sec:model1_fanvote}
+
+\subsection{Model Overview and Construction}
+
+\input{model1_keyeqs_notation_compact_v3_no_parentheses}
+
+\subsection{Validation and Uncertainty Quantification}
+
+\subsubsection*{Consistency metric}
+
+We check whether the inferred fan votes reproduce the observed weekly eliminations. A week is counted as consistent if the contestants in $E_{s,t}$ appear among the lowest combined scores under the estimated fan shares.
+
+Table~\ref{tab:consistency_summary} reports three diagnostics. Model B consistency rate measures how often the point estimates reconstruct eliminations. Model A feasibility rate measures how often the linear constraints admit at least one feasible fan share vector. Model A selected point validity rate measures how often the representative point selected from the feasible set also reproduces eliminations.
+
+The results show high in sample agreement. Model B reconstructs eliminations in 258 of 264 weeks, 97.7 percent. The feasible set is satisfiable in 255 of 264 weeks, 96.6 percent. In 252 of the 255 feasible weeks, 98.8 percent, the selected representative point from Model A remains consistent with eliminations. The infeasible cases are withdrawals or no elimination weeks. Removing them yields 255 of 255 feasible weeks.
+
+\begin{table}[htbp] %%%%table 3
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Consistency diagnostics for elimination reconstruction.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth}}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Rate} & \textbf{Success Total} \\
+\midrule
+Model B consistency rate & 97.7\% & 258 of 264 \\
+Model A selected point validity rate & 98.8\% & 252 of 255 \\
+Model A feasibility rate & 96.6\% & 255 of 264 \\
+\bottomrule
+\end{tabularx}
+\label{tab:consistency_summary}
+\end{table}
+
+\paragraph{Figure~\ref{fig:fan_vs_judge} interpretation.}
+Figure~\ref{fig:fan_vs_judge} plots the relationship between judge signal and relative fan vote share. The cloud shows a weak to moderate positive association. Contestants with stronger judge signals tend to receive higher fan support on average. The trend saturates at higher judge signals and shows substantial dispersion. This motivates a soft ranking model driven by a mixture of judge signal and fan support rather than a hard cutoff based on judge scores alone.
+
+% TikZ figure exported by matlab2tikz, requires pgfplots in main preamble
+\begin{figure}[htbp] %%%figure 1
+  \centering
+  \makebox[\textwidth][c]{\input{Fig_FanVsJudge.tikz}}
+  \caption{Relationship between judge signal and relative fan share.}
+  \label{fig:fan_vs_judge}
+\end{figure}
+
+\subsubsection*{Certainty metric}
+
+We quantify uncertainty in two ways shown in Table~\ref{tab:certainty_summary}. First, the width of Model A feasible intervals measures how tightly elimination constraints pin down weekly fan shares. Second, the entropy of the Model B vote share distribution measures concentration, where lower entropy indicates more concentration. The interval width mean is 0.1272 and the median is 0.1237, indicating moderate uncertainty. The mean entropy is 1.9617, indicating that fan support is spread across multiple contestants. The smooth conflict rate is 0.00046, indicating that smoothing rarely contradicts the within week feasible set.
+
+\begin{table}[htbp] %%%table 4
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Certainty metrics for Task 3.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\linewidth}}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Value} & \textbf{Weeks} \\
+\midrule
+Model A interval width mean & 0.1272 & 255 \\
+Model A interval width median & 0.1237 & 255 \\
+Model B entropy mean & 1.9617 & 264 \\
+Smoothing bound $\delta_{\text{smooth}}$ & 0.0619 & 264 \\
+Initialization bound $\delta_{\text{start}}$ & 0.0780 & 264 \\
+Smooth conflict rate & 0.00046 & 264 \\
+\bottomrule
+\end{tabularx}
+\label{tab:certainty_summary}
+\end{table}

@@ -1,0 +1,83 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.14900,0.54900,0.86600}%
+\definecolor{mycolor2}{rgb}{0.85098,0.85098,0.85098}%
+\definecolor{mycolor3}{rgb}{0.96000,0.46600,0.16000}%
+\definecolor{mycolor4}{rgb}{1.00000,0.90900,0.39200}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=6.2in,
+height=3.17in,
+at={(0in,0in)},
+scale only axis,
+bar shift auto,
+symbolic x coords={Billy Ray Cyrus,Bobby Bones,Bristol Palin,Jerry Rice},
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+enlarge x limits=0.2,
+xtick=data,
+tick align=outside,
+xlabel={Contestant},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=2,
+ylabel={Weeks Eliminated},
+axis background/.style={fill=white},
+title style={font=\color{mycolor2}},
+title={Controversial Contestants: Counterfactual Outcomes},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05},
+legend style={at={(0.03,0.97)}, anchor=north west, legend cell align=left, align=left, fill=none, draw=none}
+]
+\addplot[ybar, fill=mycolor1, draw=mycolor2, area legend] table[row sep=crcr] {%
+Jerry Rice	0\\
+Billy Ray Cyrus	2\\
+Bristol Palin	0\\
+Bobby Bones	0\\
+};
+\addplot[forget plot, color=black] table[row sep=crcr] {%
+Billy Ray Cyrus	0\\
+Jerry Rice	0\\
+};
+\addlegendentry{Rank}
+
+\addplot[ybar, fill=mycolor3, draw=mycolor2, area legend] table[row sep=crcr] {%
+Jerry Rice	0\\
+Billy Ray Cyrus	1\\
+Bristol Palin	0\\
+Bobby Bones	0\\
+};
+\addplot[forget plot, color=black] table[row sep=crcr] {%
+Billy Ray Cyrus	0\\
+Jerry Rice	0\\
+};
+\addlegendentry{Percent}
+
+\addplot[ybar, fill=mycolor4, draw=mycolor2, area legend] table[row sep=crcr] {%
+Jerry Rice	0\\
+Billy Ray Cyrus	2\\
+Bristol Palin	0\\
+Bobby Bones	0\\
+};
+\addplot[forget plot, color=black] table[row sep=crcr] {%
+Billy Ray Cyrus	0\\
+Jerry Rice	0\\
+};
+\addlegendentry{Judge Save}
+
+\end{axis}
+\end{tikzpicture}%

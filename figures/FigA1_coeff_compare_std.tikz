@@ -1,0 +1,43 @@
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.85\linewidth,
+  height=0.70\linewidth,
+  grid=both,
+  grid style={line width=.1pt, draw=gray!20},
+  major grid style={line width=.2pt, draw=gray!30},
+  xlabel={Judge coefficients (standardized outcome)},
+  ylabel={Fan coefficients (standardized outcome)},
+  axis lines=left,
+  tick align=outside,
+  xmin=-0.643, xmax=0.151,
+  ymin=-0.803, ymax=0.196,
+  title={Coefficient Comparison (Judges vs Fans)},
+  title style={font=\small}
+]
+\addplot[gray!60, dashed] coordinates {(0,-0.803) (0,0.196)};
+\addplot[gray!60, dashed] coordinates {(-0.643,0) (0.151,0)};
+\addplot[only marks, mark=*, mark size=1.2pt, color=blue] coordinates {
+(-0.263642,0.008018)
+(-0.537078,-0.073703)
+(-0.543242,-0.702516)
+(-0.311261,0.032667)
+(-0.022952,-0.058045)
+(0.032751,-0.246396)
+(-0.438408,-0.090130)
+(-0.474582,-0.253649)
+(-0.080831,-0.122336)
+(0.051354,0.096351)
+};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.263642,0.008018) {industry: Athlete};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.537078,-0.073703) {industry: Comedian};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.543242,-0.702516) {industry: Model};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.311261,0.032667) {industry: Other};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.022952,-0.058045) {industry: Singer};
+\node[anchor=west, font=\scriptsize] at (axis cs:0.032751,-0.246396) {industry: Social Media};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.438408,-0.090130) {industry: TV};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.474582,-0.253649) {age};
+\node[anchor=west, font=\scriptsize] at (axis cs:-0.080831,-0.122336) {week};
+\node[anchor=west, font=\scriptsize] at (axis cs:0.051354,0.096351) {num\_judges};
+\end{axis}
+\end{tikzpicture}

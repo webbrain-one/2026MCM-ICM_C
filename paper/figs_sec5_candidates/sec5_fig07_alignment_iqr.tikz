@@ -1,0 +1,32 @@
+% Auto-generated candidate figure
+\definecolor{Sec5Blue}{HTML}{2F6DB3}
+\definecolor{Sec5Teal}{HTML}{5FBFA7}
+\definecolor{Sec5Green}{HTML}{2E7D59}
+\definecolor{Sec5Light}{HTML}{CFEAD9}
+\definecolor{Sec5Gray}{HTML}{4D4D4D}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.70\linewidth,
+  height=0.50\linewidth,
+  ymin=0,
+  ymax=1,
+  xtick={1,2},
+  xticklabels={{Rank},{Percent}},
+  ylabel={Fan alignment $\rho$},
+
+  axis background/.style={fill=white},
+  grid=major,
+  grid style={line width=.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\small},
+
+]
+\addplot+[only marks, mark=*, mark size=1.8pt, color=Sec5Blue] coordinates {(1,0.7143)};
+\addplot+[color=Sec5Green, line width=2.0pt] coordinates {(1,0.6109) (1,0.8018)};
+\addplot+[color=Sec5Green!70, line width=0.8pt] coordinates {(1,0.4507) (1,0.9061)};
+\addplot+[only marks, mark=*, mark size=1.8pt, color=Sec5Blue] coordinates {(2,0.8758)};
+\addplot+[color=Sec5Green, line width=2.0pt] coordinates {(2,0.6098) (2,1.0000)};
+\addplot+[color=Sec5Green!70, line width=0.8pt] coordinates {(2,0.2971) (2,1.0000)};
+\end{axis}
+\end{tikzpicture}

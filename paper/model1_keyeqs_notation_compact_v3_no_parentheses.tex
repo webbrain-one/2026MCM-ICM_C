@@ -1,0 +1,63 @@
+% =========================================================
+% Model I compact v3
+% Constraint: no parentheses in body text or tables.
+% Parentheses are allowed only as equation numbering produced by LaTeX.
+%
+% NOTE: uses [H] to keep the notation table adjacent to equations.
+% Add to preamble: \usepackage{float}
+% =========================================================
+
+\subsubsection{Models Building}
+
+Fan votes are unobserved. Using weekly judge scores and weekly eliminations, we infer each
+contestant's fan-vote share. Both Model A and Model B use a judge-derived signal and a combined
+score. Model A defines a feasible set for fan shares and supports interval inference. Model B uses a
+Plackett--Luce likelihood to obtain point estimates.
+
+\paragraph{Shared definitions for Models A and B.}
+\begin{subequations}\label{eq:m1_shared}
+\begin{align}
+j_{i,s,t} &= \frac{\exp(\tilde J_{i,s,t}/T)}{\sum_{k\in A_{s,t}}\exp(\tilde J_{k,s,t}/T)},
+\label{eq:m1_judge_signal}\\
+C_{i,s,t} &= w\,j_{i,s,t}+(1-w)\,p_{i,s,t}.
+\label{eq:m1_combined_score}
+\end{align}
+\end{subequations}
+
+\paragraph{Model A: feasible set for interval inference.}
+\begin{equation}
+\mathcal{F}_{s,t}=\Bigl\{p_{\cdot,s,t}\ \big|\ p_{i,s,t}\ge 0,\ \sum_{i\in A_{s,t}}p_{i,s,t}=1,\ 
+C_{e,s,t}\le C_{k,s,t}\ \forall e\in E_{s,t},\forall k\in A_{s,t}\setminus E_{s,t}\Bigr\}.
+\label{eq:m1_A_feasible}
+\end{equation}
+
+\paragraph{Model B: Plackett--Luce likelihood for point inference.}
+\begin{equation}
+\mathbb{P}(e_1,\dots,e_m)=\prod_{r=1}^{m}\frac{\exp(-\kappa C_{e_r,s,t})}{\sum_{k\in R_r}\exp(-\kappa C_{k,s,t})}.
+\label{eq:m1_B_PL}
+\end{equation}
+
+\vspace{-0.4em}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Notation used in \eqref{eq:m1_judge_signal}--\eqref{eq:m1_B_PL}.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth} X}
+\toprule
+\rowcolor{HeaderGreen}\textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$s,\ t,\ i$ & Season, week, and contestant indices. \\
+$A_{s,t},\ E_{s,t}$ & Active set and eliminated set. \\
+$p_{i,s,t},\ \hat p_{i,s,t}$ & Fan-vote share and its estimate. \\
+$\tilde J_{i,s,t},\ j_{i,s,t}$ & Standardized judge score and softmax judge signal. \\
+$C_{i,s,t}$ & Combined score for elimination risk. \\
+$T,\ w,\ \kappa$ & Temperature, mixture weight, and likelihood sharpness. \\
+$R_r$ & Remaining set before the $r$-th elimination. \\
+$\delta_{\text{smooth}},\ \delta_{\text{start}}$ & Temporal smoothness and initialization bounds. \\
+$p_{\cdot,s,t}$ & Vector of fan shares over $i\in A_{s,t}$. \\
+$m,\ e_r$ & Number of eliminations and the $r$-th eliminated contestant. \\
+\bottomrule
+\end{tabularx}
+\end{table}

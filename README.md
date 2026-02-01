@@ -1,39 +1,27 @@
-﻿# 2026 MCM/ICM C 题项目
+# 2026 MCM/ICM C
 
-这是我们队伍 2026 美赛（MCM/ICM）C 题的项目仓库，用于协作、归档与交付。
+本仓库按题目四个任务整理代码与结果，入口脚本都放在 `src/`。
 
-## 快速导航（待补充）
-- 论文/报告：
-- 代码：
-- 数据：
-- 图表/结果：
-- 参考资料：
+## 任务与入口脚本
+- Task 1（估计周粉丝票，Model A/B）：`src/model_task1.py`
+- Task 2（比较 rank vs percent 机制）：`src/model_task2.py`
+- Task 3（职业舞伴/选手特征影响）：`src/model_task3.py`
+- Task 4（MARS-Soft+Disagreement 新规则）：`src/model_task4.py`
 
-## 目录规划（按需创建）
-- `paper/`：论文与说明文档
-- `src/`：模型与实验代码
-- `data/`：原始与处理后的数据
-- `figures/`：图表与可视化输出
-- `results/`：实验结果与中间产物
-- `docs/`：思路记录、会议纪要等
+## 快速运行
+```
+python src/model_task1.py
+python src/model_task2.py
+python src/model_task3.py
+python src/model_task4.py
+```
 
-> 若目录暂不存在，请按需创建，并在目录内补充简要说明。
+## 数据流
+- `data/cleaned_long_weekly.csv` → Task1 / Task3
+- `results/fan_vote_estimates.csv`（Task1 输出）→ Task2 / Task4
 
-## 使用说明（待补充）
-- 环境与依赖：若有 `requirements.txt` 或 `environment.yml`，请在此说明安装与运行方式
-- 运行入口：如 `python src/main.py` 或 `make run`
-
-## 协作规范
-- 重要结论与实验过程尽量留痕（`docs/` 或提交记录）
-- 输出文件命名建议包含日期与简要描述（如 `results/2026-01-29_baseline.csv`）
-- 大文件建议使用 Git LFS 或外部存储并在 `docs/` 中记录来源
-
-## 待办清单
-- [ ] 确认题目理解与建模方向
-- [ ] 搭建基础目录结构
-- [ ] 记录数据来源与处理流程
-- [ ] 明确实验与报告排期
-
-## 贡献方式
-- 每个任务使用独立分支，合并前通过 PR 进行自查
-- PR 描述应包含：变更内容、影响范围、验证方式
+## 目录说明
+- `src/`：各任务入口脚本与绘图脚本
+- `results/`：模型输出与中间产物（见 `results/README.md`）
+- `figures/`：图表输出
+- `paper/`：论文 LaTeX 与素材

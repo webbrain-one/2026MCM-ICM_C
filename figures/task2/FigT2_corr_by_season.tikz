@@ -1,0 +1,122 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.20000,0.45000,0.70000}%
+\definecolor{mycolor2}{rgb}{0.52000,0.78000,0.68000}%
+\definecolor{mycolor3}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=6.2in,
+height=2.923in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=0,
+xmax=35,
+tick align=outside,
+xlabel={Season},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0.5,
+ymax=1,
+ylabel={Spearman with Fan Votes},
+axis background/.style={fill=white},
+title style={font=\color{mycolor3}},
+title={Fan Influence by Season},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05},
+legend style={at={(0.03,0.97)}, anchor=north west, legend cell align=left, align=left, fill=none, draw=none}
+]
+\addplot [color=mycolor1, line width=1.8pt, mark size=2.2pt, mark=*, mark options={solid, fill=mycolor1, mycolor1}]
+  table[row sep=crcr]{%
+1	0.540287278029957\\
+2	0.696075925143035\\
+3	0.665589043404992\\
+4	0.826605590751775\\
+5	0.682807136755905\\
+6	0.687522360159143\\
+7	0.724779038507606\\
+8	0.712475261799177\\
+9	0.67255529550831\\
+10	0.774802340457924\\
+11	0.609426295834432\\
+12	0.771242389190583\\
+13	0.712711991882159\\
+14	0.770124987999885\\
+15	0.612809226634411\\
+16	0.778469316788843\\
+17	0.687158144940256\\
+18	0.564520606768781\\
+19	0.708400295571579\\
+20	0.750339978495902\\
+21	0.660511842918119\\
+22	0.749600619245975\\
+23	0.726623296148077\\
+24	0.656251566079938\\
+25	0.770626181338045\\
+26	0.824108983837007\\
+27	0.579892465551126\\
+28	0.627416165439598\\
+29	0.665504593658468\\
+30	0.685994513737221\\
+31	0.826547890172698\\
+32	0.673242100178477\\
+33	0.666257488363236\\
+34	0.63817740521138\\
+};
+\addlegendentry{Rank method}
+
+\addplot [color=mycolor2, line width=1.8pt, mark size=1.6pt, mark=square*, mark options={solid, fill=mycolor2, mycolor2}]
+  table[row sep=crcr]{%
+1	0.980952380952381\\
+2	0.871150278293136\\
+3	0.770748299319727\\
+4	0.739745670995674\\
+5	0.876294076294073\\
+6	0.88094613719614\\
+7	0.768851981351979\\
+8	0.807546157546156\\
+9	0.753557553557556\\
+10	0.802922077922076\\
+11	0.868807118807119\\
+12	0.868290043290045\\
+13	0.774336774336774\\
+14	0.805608974358975\\
+15	0.771340564197708\\
+16	0.826406926406925\\
+17	0.764189514189518\\
+18	0.870841063698208\\
+19	0.681693306693305\\
+20	0.793414918414918\\
+21	0.76168831168831\\
+22	0.750128442985584\\
+23	0.835938135938136\\
+24	0.789435564435564\\
+25	0.857881701631705\\
+26	0.979942279942279\\
+27	0.538283145426\\
+28	0.740062318633747\\
+29	0.712133237133237\\
+30	0.783747502497505\\
+31	0.677502236325765\\
+32	0.518470418470422\\
+33	0.899342324342328\\
+34	0.644971694971694\\
+};
+\addlegendentry{Percent method}
+
+\end{axis}
+\end{tikzpicture}%

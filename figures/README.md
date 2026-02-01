@@ -1,22 +1,22 @@
-﻿# figures
+# Figures README
 
-这里放图表与可视化输出。
+Data sources:
+- FigA1_coeff_compare_std.tikz uses `results/modelA_coefficients_std.csv` (terms: age_z, week, num_judges, major industry dummies).
+- FigA2_pro_effects_J.tikz uses `results/modelA_pro_effects.csv` with n_pro >= 20 (top/bottom 10 by judge effect).
+- FigA3_pro_effects_F.tikz uses the same pro set/order as FigA2 for direct comparison.
 
-建议包含：
-- 关键图表与版本记录
-- 生成脚本或流程链接
+How to compile (LaTeX):
+- \input{figures/FigA1_coeff_compare_std.tikz}
+- \input{figures/FigA2_pro_effects_J.tikz}
+- \input{figures/FigA3_pro_effects_F.tikz}
 
-## 清洗后数据分析图（paper + presentation）
+Suggested captions:
+- Fig. A1: Coefficient Comparison (Judges vs Fans, standardized outcomes).
+- Fig. A2: Pro Random Effects (Judges), n_pro >= 20.
+- Fig. A3: Pro Random Effects (Fans), same pro set/order as Fig. A2.
 
-数据源：`data/cleaned_long_weekly.csv`  
-Python 脚本：`scripts/plot_figures_python.py`  
-MATLAB 脚本：`scripts/plot_figures_matlab.m`
+Notes:
+- FigA_coeff_compare (non-standardized) should be used only for sign/direction.
+- Standardized fan outcome is used in Fig. A1 to allow magnitude comparison.
 
-输出路径：
-- `figures/paper/`（论文版：小字号、细线）
-- `figures/presentation/`（展示版：大字号、粗线）
-
-新增相关性图：
-- Fig7_correlation_heatmap
-- Fig8_scatter_matrix
-- Fig9_season_correlation_bar
+Task4 figures are saved in `figures/task4/` (see README inside that folder).

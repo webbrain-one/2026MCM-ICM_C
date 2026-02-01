@@ -1,0 +1,59 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Notation for the Feasible-Set Vote Share Model}
+\label{tab:feasible_notation}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth}X}
+\toprule
+\rowcolor{HeaderGreen}\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\mathcal{I}_t$ & Set of active contestants in week $t$ \\
+$p_{i,t}$ & Fan vote share of contestant $i$ in week $t$ \\
+$J_{i,t}$ & Normalized judge score signal for contestant $i$ in week $t$ \\
+$C_{i,t}$ & Combined score used for elimination decisions in week $t$ \\
+$e_t$ & Contestant eliminated in week $t$ \\
+$w$ & Weight on judge signal in the aggregation rule \\
+$\mathcal{P}_t$ & Identified set or feasible set of vote shares consistent with outcomes \\
+$L_{i,t},U_{i,t}$ & Lower and upper bounds for $p_{i,t}$ over $\mathcal{P}_t$ \\
+$\hat{\mathbf{p}}_t$ & Representative point estimate chosen within $\mathcal{P}_t$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+@book{Manski2003,
+  title     = {Partial Identification of Probability Distributions},
+  author    = {Manski, Charles F.},
+  year      = {2003},
+  publisher = {Springer},
+  address   = {New York}
+}
+
+@article{ChernozhukovLeeRosen2013,
+  title   = {Intersection Bounds: Estimation and Inference},
+  author  = {Chernozhukov, Victor and Lee, Sokbae and Rosen, Adam M.},
+  journal = {Econometrica},
+  year    = {2013},
+  volume  = {81},
+  number  = {2},
+  pages   = {667--737}
+}
+
+@misc{BoydSlides,
+  title        = {Convex Optimization},
+  author       = {Boyd, Stephen},
+  howpublished = {Course slides},
+  year         = {2017},
+  note         = {EE364a, Stanford University}
+}
+
+@misc{PenfieldMaxEntNotes,
+  title        = {Principle of Maximum Entropy: Simple Form},
+  author       = {Penfield, Paul Jr.},
+  howpublished = {MIT course notes},
+  year         = {2003},
+  note         = {Includes the standard reference to Jaynes (1957)}
+}
