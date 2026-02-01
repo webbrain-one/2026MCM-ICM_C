@@ -11,12 +11,12 @@ from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / 'data'
-RESULTS_DIR = ROOT / 'results'
-FIG_DIR = ROOT / 'figures'
+RESULTS_DIR = ROOT / 'results' / 'task4'
+FIG_DIR = ROOT / 'figures' / 'task4'
 FINAL_RUN_DIR = ROOT / 'final_run'
 
-RESULTS_DIR.mkdir(exist_ok=True)
-FIG_DIR.mkdir(exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+FIG_DIR.mkdir(parents=True, exist_ok=True)
 FINAL_RUN_DIR.mkdir(exist_ok=True)
 
 SEED = 42
@@ -48,8 +48,8 @@ def _clean_pro_name(raw):
 
 
 def load_and_merge():
-    clw_path = DATA_DIR / 'cleaned_long_weekly.csv'
-    fan_path = ROOT / 'results' / 'fan_vote_estimates.csv'
+    clw_path = DATA_DIR / 'cleaned' / 'cleaned_long_weekly.csv'
+    fan_path = ROOT / 'results' / 'task1' / 'fan_vote_estimates.csv'
     if not clw_path.exists():
         raise FileNotFoundError(f'Missing {clw_path}')
     if not fan_path.exists():
@@ -486,7 +486,7 @@ def main():
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write('# Model Report (Plan A: Mixed Effects)\n\n')
         f.write('## Data\n')
-        f.write(f'- cleaned_long_weekly.csv merged with fan_vote_estimates.csv on season-week-celebrity\n')
+        f.write(f'- data/cleaned/cleaned_long_weekly.csv merged with results/task1/fan_vote_estimates.csv on season-week-celebrity\n')
         f.write(f'- n_obs = {len(df)}\n')
         f.write('\n## Model Formulas\n')
         f.write(f'- Judge model: {formulaJ}\n')
@@ -500,16 +500,16 @@ def main():
         f.write(f'- Elimination consistency (judge-based): {elim_acc_j:.4f}\n')
         f.write(f'- Elimination consistency (fan-based): {elim_acc_f:.4f}\n')
         f.write('\n## Outputs\n')
-        f.write('- results/summary_tables.csv\n')
-        f.write('- results/summary_tables_robust.csv\n')
-        f.write('- results/modelA_coefficients.csv\n')
-        f.write('- results/modelA_coefficients_std.csv\n')
-        f.write('- results/modelA_pro_effects.csv\n')
-        f.write('- results/robust_judge_seasonz_coeff.csv\n')
-        f.write('- results/robust_fanA_coeff.csv\n')
-        f.write('- results/qa_checks.csv\n')
-        f.write('- results/season_cv.csv, results/season_cv_summary.csv\n')
-        f.write('- figures/FigA_* (png+pdf)\n')
+        f.write('- results/task4/summary_tables.csv\n')
+        f.write('- results/task4/summary_tables_robust.csv\n')
+        f.write('- results/task4/modelA_coefficients.csv\n')
+        f.write('- results/task4/modelA_coefficients_std.csv\n')
+        f.write('- results/task4/modelA_pro_effects.csv\n')
+        f.write('- results/task4/robust_judge_seasonz_coeff.csv\n')
+        f.write('- results/task4/robust_fanA_coeff.csv\n')
+        f.write('- results/task4/qa_checks.csv\n')
+        f.write('- results/task4/season_cv.csv, results/task4/season_cv_summary.csv\n')
+        f.write('- figures/task4/FigA_* (png+pdf)\n')
         f.write('\n## Notes\n')
         f.write('- Judge scores are z-scored within season-week on the final modeling sample (verified mean ~ 0 per season-week).\n')
         f.write('- Fan vote uses log(p_B * n_active) to remove mechanical week effects from shrinking field size.\n')
@@ -526,9 +526,9 @@ def main():
 
     # Copy runnable to final_run
     (FINAL_RUN_DIR / 'main.py').write_text(Path(__file__).read_text(encoding='utf-8'), encoding='utf-8')
-    (FINAL_RUN_DIR / 'README.txt').write_text('Run: python main.py\nOutputs: results/, figures/, model_report.md\n', encoding='utf-8')
+    (FINAL_RUN_DIR / 'README.txt').write_text('Run: python main.py\nOutputs: results/task4/, figures/task4/, model_report.md\n', encoding='utf-8')
 
-    print('Model A complete. Outputs in results/, figures/, model_report.md, final_run/.')
+    print('Model A complete. Outputs in results/task4/, figures/task4/, model_report.md, final_run/.')
 
 
 if __name__ == '__main__':

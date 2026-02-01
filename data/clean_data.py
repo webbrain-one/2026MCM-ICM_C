@@ -6,11 +6,13 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 BASE_DIR = Path(__file__).resolve().parent
-RAW_PATH = BASE_DIR / '2026_MCM_Problem_C_Data.csv'
-CLEAN_PATH = BASE_DIR / 'cleaned_data.csv'
-LONG_PATH = BASE_DIR / 'cleaned_long_weekly.csv'
+RAW_PATH = BASE_DIR / 'raw' / '2026_MCM_Problem_C_Data.csv'
+CLEAN_DIR = BASE_DIR / 'cleaned'
+CLEAN_PATH = CLEAN_DIR / 'cleaned_data.csv'
+LONG_PATH = CLEAN_DIR / 'cleaned_long_weekly.csv'
 LOG_PATH = BASE_DIR / 'cleaning_log.md'
-FIG_DIR = BASE_DIR / 'figures'
+FIG_DIR = BASE_DIR / 'derived' / 'figures'
+CLEAN_DIR.mkdir(parents=True, exist_ok=True)
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 raw = pd.read_csv(RAW_PATH)
@@ -291,7 +293,7 @@ log_entries.append({
     'rule_id': 'R8',
     'field': 'week*_judge*_score',
     'detection': '宽表到长表',
-    'action': '生成 cleaned_long_weekly.csv(judge_total/num_judges/active)',
+    'action': '生成 cleaned/cleaned_long_weekly.csv(judge_total/num_judges/active)',
     'rows_affected': int(long_df.shape[0]),
     'cells_affected': int(long_df['judge_total'].notna().sum()),
     'example': '全NaN周次保持为NaN(不误判为0)'

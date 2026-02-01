@@ -1,16 +1,16 @@
 function make_paper_figs()
-%MAKE_PAPER_FIGS  Generate paper-ready figures from results/*.csv
+%MAKE_PAPER_FIGS  Generate paper-ready figures from results/task1/*.csv
 %
 % Folder structure (yours):
 %   scripts/   <- this file + paper_style.m
-%   results/   <- csv outputs
-%   figures/   <- saved figures
+%   results/task1/   <- csv outputs
+%   figures/task1/   <- saved figures
     ONLY_FIG1 = true;
 
     here = fileparts(mfilename('fullpath'));
     addpath(genpath(fullfile(here,'matlab2tikz')));
-    RES  = fullfile(here, '..', 'results');
-    FIG  = fullfile(here, '..', 'figures');
+    RES  = fullfile(here, '..', 'results', 'task1');
+    FIG  = fullfile(here, '..', 'figures', 'task1');
     if ~exist(FIG,'dir'); mkdir(FIG); end
 
     % ---------- Load CSV ----------

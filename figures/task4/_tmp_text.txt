@@ -1,0 +1,19 @@
+−0.75
+−0.50
+−0.25
+0.00
+0.25
+0.50
+0.75
+Coefficient (95% CI)
+Age
+Athlete
+Comedian
+Model
+Other
+Singer/Rapper
+Social Media Personality
+TV Personality
+Robustness: Celebrity characteristics & occupation
+Fans (alt vote-share)
+Judges (season-standardized)

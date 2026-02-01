@@ -1,9 +1,9 @@
-% Figure generation for cleaned_long_weekly.csv (paper + presentation)
+% Figure generation for data/cleaned/cleaned_long_weekly.csv (paper + presentation)
 % Usage (MATLAB): run('scripts/plot_figures_matlab.m')
 
 clear; clc;
 
-dataPath = fullfile('data', 'cleaned_long_weekly.csv');
+dataPath = fullfile('data', 'cleaned', 'cleaned_long_weekly.csv');
 outDir = fullfile('figures');
 
 T = readtable(dataPath);

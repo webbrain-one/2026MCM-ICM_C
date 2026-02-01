@@ -6,7 +6,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-DATA_PATH = Path("data/cleaned_long_weekly.csv")
+DATA_PATH = Path("data/cleaned/cleaned_long_weekly.csv")
 OUT_DIR = Path("figures")
 
 

@@ -2,8 +2,9 @@
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-CLEAN_PATH = BASE_DIR / 'cleaned_data.csv'
-LONG_PATH = BASE_DIR / 'cleaned_long_weekly.csv'
+CLEAN_DIR = BASE_DIR / 'cleaned'
+CLEAN_PATH = CLEAN_DIR / 'cleaned_data.csv'
+LONG_PATH = CLEAN_DIR / 'cleaned_long_weekly.csv'
 REPORT_PATH = BASE_DIR / 'data_audit_report.md'
 
 clean = pd.read_csv(CLEAN_PATH)

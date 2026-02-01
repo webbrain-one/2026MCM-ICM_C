@@ -10,12 +10,12 @@ except Exception:
     HAS_SCIPY = False
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / 'data' / 'cleaned_long_weekly.csv'
-RESULTS_DIR = ROOT / 'results'
-FIG_DIR = ROOT / 'figures'
+DATA_PATH = ROOT / 'data' / 'cleaned' / 'cleaned_long_weekly.csv'
+RESULTS_DIR = ROOT / 'results' / 'task1'
+FIG_DIR = ROOT / 'figures' / 'task1'
 
-RESULTS_DIR.mkdir(exist_ok=True)
-FIG_DIR.mkdir(exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 RANK_SEASONS = set([1, 2]) | set(range(28, 35))
 W_JUDGE = 0.3
@@ -1365,18 +1365,18 @@ def main():
         f.write(f'- Rank seasons: {sorted(RANK_SEASONS)}; percent seasons: others.\n')
         f.write(f'- Combined score uses equal weight W={W_JUDGE:.2f}.\n')
         f.write('\n## Key Outputs\n')
-        f.write('- results/fan_vote_estimates.csv\n')
-        f.write('- results/summary_tables.csv\n')
-        f.write('- results/consistency_by_week.csv\n')
-        f.write('- results/sensitivity_W.csv, results/sensitivity_TEMP_K.csv\n')
-        f.write('- results/loo_W.csv, results/loo_TEMP_K.csv\n')
-        f.write('- results/loo_W_stats.csv, results/loo_TEMP_K_stats.csv\n')
-        f.write('- results/delta_grid.csv\n')
-        f.write('- figures/Fig1_interval_width.*, Fig2_consistency_by_season.*, Fig3_fan_vs_judge.*\n')
-        f.write('- figures/Fig4_width_by_group.*, Fig5_width_by_week.*\n')
-        f.write('- figures/Fig6_sensitivity_W.*, Fig7_sensitivity_TEMP_K.*\n')
-        f.write('- figures/Fig8_loo_W.*, Fig9_loo_TEMP_K.*\n')
-        f.write('- figures/Fig10_delta_tradeoff.*\n')
+        f.write('- results/task1/fan_vote_estimates.csv\n')
+        f.write('- results/task1/summary_tables.csv\n')
+        f.write('- results/task1/consistency_by_week.csv\n')
+        f.write('- results/task1/sensitivity_W.csv, results/task1/sensitivity_TEMP_K.csv\n')
+        f.write('- results/task1/loo_W.csv, results/task1/loo_TEMP_K.csv\n')
+        f.write('- results/task1/loo_W_stats.csv, results/task1/loo_TEMP_K_stats.csv\n')
+        f.write('- results/task1/delta_grid.csv\n')
+        f.write('- figures/task1/Fig1_interval_width.*, Fig2_consistency_by_season.*, Fig3_fan_vs_judge.*\n')
+        f.write('- figures/task1/Fig4_width_by_group.*, Fig5_width_by_week.*\n')
+        f.write('- figures/task1/Fig6_sensitivity_W.*, Fig7_sensitivity_TEMP_K.*\n')
+        f.write('- figures/task1/Fig8_loo_W.*, Fig9_loo_TEMP_K.*\n')
+        f.write('- figures/task1/Fig10_delta_tradeoff.*\n')
         f.write('\n## Notes & Assumptions\n')
         f.write('- For seasons 28+, elimination is modeled as being in the bottom two (judge-save).\n')
         f.write('- Judge signal is standardized within week and then softmaxed (temperature TEMP_JUDGE) for both rank and percent methods.\n')
@@ -1394,7 +1394,7 @@ def main():
         f.write(f'- TEMP_JUDGE = {TEMP_JUDGE:.2f}.\n')
         f.write(f'- smooth_conflict_rate = {conflict_rate:.4f} (prev={conflict_prev_rate:.4f}, init={conflict_init_rate:.4f}).\n')
 
-    print('Done. Outputs in results/, figures/, model_report.md')
+    print('Done. Outputs in results/task1/, figures/task1/, model_report.md')
 
 
 if __name__ == '__main__':
