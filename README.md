@@ -1,6 +1,6 @@
 ﻿# 2026 MCM/ICM C题 — DWTS Judges vs Fans
 
-本仓库复现 2026 MCM/ICM C题论文《Behind the Ballroom Scores: Reconstructing Fan Voting and Designing Fairer Rules for DWTS》的完整流程，包含数据清洗、粉丝投票（fan vote）推断、官方规则对比、混合效应（mixed-effects）分析，以及新规则设计与评估。
+本仓库为我们撰写 2026 MCM/ICM C题论文《Behind the Ballroom Scores: Reconstructing Fan Voting and Designing Fairer Rules for DWTS》的完整流程，包含数据清洗、粉丝投票（fan vote）推断、官方规则对比、混合效应（mixed-effects）分析，以及新规则设计与评估。
 
 ## 问题与任务概览
 基于 DWTS（Dancing with the Stars）逐周比赛数据，核心目标是：
@@ -54,3 +54,4 @@ python main.py
 - 随机种子在 `main.py` 中固定
 - 清洗与异常处理记录在 `data/cleaning_log.md`
 - 指标汇总见 `results/task4/summary_tables.csv`
+
