@@ -74,7 +74,6 @@
 
 \textbf{Key decision:} We adopted cross-application with week-by-week counterfactual evaluation as the primary comparison, because it isolates the effect of the aggregation rule without requiring speculative season-long trajectory imputation.
 
-
 \vspace{0.6em}
 \textbf{5. Gemini 3.0 Pro (Jan 31, 2026) --- Controversy Cases and Judge-Save Counterfactuals}
 
@@ -91,7 +90,6 @@
 \textbf{Application:} We evaluated known controversy examples (e.g., Jerry Rice, Billy Ray Cyrus, Bristol Palin, Bobby Bones) by computing, for each week they competed, the elimination under Rank, Percent, and Judge-Save. We summarized whether the three methods agree and how often Judge-Save overrides fan-driven eliminations.
 
 \textbf{Key decision:} We adopted a three-method counterfactual protocol (Rank vs. Percent vs. Judge-Save) on controversy weeks to isolate rule effects under judge--fan disagreement, instead of relying on qualitative claims about ``robbery'' or ``fan bias.'' 
-
 
 \vspace{0.6em}
 \textbf{6. GPT-5.2thinking (Jan 31, 2026) --- Modeling Pro-Dancer Effects and Celebrity Characteristics}
@@ -111,7 +109,6 @@
 \textbf{Application:} We fit two MixedLM specifications, one for judges and one for fans, using the same covariate set for interpretability. We defined \texttt{judge\_z} by within-(season,week) standardization of judge totals and defined the fan outcome as $\log(\text{relative vote share})$ based on the estimated fan-vote shares. We included a pro random intercept and a celebrity random component to isolate partner effects from contestant traits, and we evaluated season-blocked performance using RMSE and elimination-consistency checks.
 
 \textbf{Key decision:} We adopted mixed-effects modeling with carefully normalized weekly outcomes (instead of pooled regression on raw scores/shares) so that pro effects and celebrity traits are identifiable, comparable across weeks, and testable for cross-season stability.
-
 
 \vspace{0.6em}
 \textbf{7. Gemini 3.0 Pro (Feb 1, 2026) --- Measuring Effect Size and Judge--Fan Differences}
@@ -145,10 +142,9 @@
     \item \textbf{Stress-test sensitivity:} Confirm that the selected parameters remain competitive across nearby grid values (a ``flat optimum''), indicating robustness rather than a fragile, overfit choice.
 \end{itemize}
 
-\textbf{Application:} We adopted the linear schedule $\lambda_t=\beta N_t$ and performed a temporal split: Seasons 1--27 were used for grid search over $(\alpha,\beta,p)$, and Seasons 28--34 were held out for out-of-sample evaluation. We reported RescueRate, $\Delta\rho$, ChangeRate (and fan-impact diagnostics) on both splits to verify that performance generalizes beyond the training era.
+\textbf{Application:} We adopted the linear schedule $\lambda_t=\beta N_t$ and performed a temporal split: Seasons 1--17 were used for grid search over $(\alpha,\beta,p)$, and Seasons 18--34 were held out for out-of-sample evaluation. We reported RescueRate, $\Delta\rho$, ChangeRate (and fan-impact diagnostics) on both splits to verify that performance generalizes beyond the training era.
 
 \textbf{Key decision:} We kept the transparent linear schedule and temporal train/test split because they are reproducible and reduce overfitting risk; we rejected ad-hoc week-specific tuning and parameter choices that improved training metrics at the expense of test stability.
-
 
 \vspace{0.6em}
 \textbf{9. Gemini 3.0 Pro (Feb 1, 2026) --- Code-Level Sanity Checks and Tie Handling}
@@ -169,7 +165,6 @@
 
 \textbf{Key decision:} We kept deterministic tie-breaking and explicit invariants because they guarantee reproducible competition reporting; random tie resolution and implicit ranking conventions were rejected as error-prone.
 
-
 \vspace{0.6em}
 \textbf{10. GPT-5.2thinking (Feb 1, 2026) --- Model Selection Alternatives and Benchmarking Discipline}
 
@@ -187,7 +182,6 @@
 \textbf{Application:} We benchmarked the proposed MARS rule against Rank and Percent using the same week-by-week counterfactual protocol and reported key metrics side-by-side. We additionally used a temporal split to confirm that improvements persist out of sample rather than being driven by a few high-profile controversy cases.
 
 \textbf{Key decision:} We recommended MARS only after it improved fairness (higher RescueRate) while maintaining meaningful fan influence (nontrivial FII and small $\Delta\rho$). Weighted-average variants were rejected when they amplified fan-noise sensitivity or produced unstable behavior on holdout seasons.
-
 
 \vspace{0.6em}
 \textbf{Tools Used (Disclosure).} Gemini 3.0 Pro and GPT-5.2thinking, accessed on Jan 30, 2026, Jan 31, 2026, and Feb 1, 2026. No automated translation tools were used for the final report text. All analyses, model formulations, parameter selections, and conclusions were finalized by the team after independent verification.

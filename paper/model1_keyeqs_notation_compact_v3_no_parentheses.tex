@@ -9,10 +9,8 @@
 
 \subsubsection{Models Building}
 
-Fan votes are unobserved. Using weekly judge scores and weekly eliminations, we infer each
-contestant's fan-vote share. Both Model A and Model B use a judge-derived signal and a combined
-score. Model A defines a feasible set for fan shares and supports interval inference. Model B uses a
-Plackett--Luce likelihood to obtain point estimates.
+Because weekly fan votes are not publicly observed, we infer each contestant's weekly fan-vote share from the available weekly judges' scores and elimination outcomes. We introduce two complementary inference approaches and refer to them as Model A and Model B throughout the paper. Both models rely on the same judge-derived signal and the same combined-score construction implied by the official aggregation rule. Model A is a constraint-based interval model that defines a feasible set of fan-share vectors and produces interval estimates using linear constraints \cite{dantzig1963,boyd2004}. Model B is a likelihood-based point-estimation model that applies a Plackett--Luce likelihood to obtain fan-share point estimates \cite{plackett1975,luce1959,caron2014}.
+
 
 \paragraph{Shared definitions for Models A and B.}
 \begin{subequations}\label{eq:m1_shared}
@@ -50,14 +48,16 @@ C_{e,s,t}\le C_{k,s,t}\ \forall e\in E_{s,t},\forall k\in A_{s,t}\setminus E_{s,
 \midrule
 $s,\ t,\ i$ & Season, week, and contestant indices. \\
 $A_{s,t},\ E_{s,t}$ & Active set and eliminated set. \\
-$p_{i,s,t},\ \hat p_{i,s,t}$ & Fan-vote share and its estimate. \\
+$p_{i,s,t}$ & Fan-vote share and its estimate. \\
 $\tilde J_{i,s,t},\ j_{i,s,t}$ & Standardized judge score and softmax judge signal. \\
 $C_{i,s,t}$ & Combined score for elimination risk. \\
 $T,\ w,\ \kappa$ & Temperature, mixture weight, and likelihood sharpness. \\
 $R_r$ & Remaining set before the $r$-th elimination. \\
-$\delta_{\text{smooth}},\ \delta_{\text{start}}$ & Temporal smoothness and initialization bounds. \\
 $p_{\cdot,s,t}$ & Vector of fan shares over $i\in A_{s,t}$. \\
 $m,\ e_r$ & Number of eliminations and the $r$-th eliminated contestant. \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+The feasible-set representative point follows a maximum-entropy criterion grounded in Shannon entropy
+\cite{shannon1948}.

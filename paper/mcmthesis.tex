@@ -34,6 +34,16 @@
         abstract = true  % 摘要
         }
 
+% 放在导言区，\begin{document} 之前
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{threeparttable}
+
+% 关键：让 plain 页也使用 fancy 的页眉
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
 
 % ===== Team Unified Formatting =====
 % Paper & margins (lock to COMAP-friendly look)
@@ -42,7 +52,8 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18} % 或者 compat=newest
 \usepackage{placeins}
-
+% 导言区
+\usepackage{float}      % 可选：支持 [H] 固定位置
 % Better tables and figures
 \usepackage{graphicx}
 \lstset{
@@ -109,25 +120,36 @@
 \usepackage{float}
 
 \definecolor{HeaderGreen}{RGB}{169,209,142}% 你可按喜好微调
+
+\usepackage{tabularx}   % tabularx 和 X 列
+\usepackage{booktabs}   % \toprule \midrule \bottomrule
+\usepackage{array}      % >{...} 和 \arraybackslash
+\usepackage[table]{xcolor} % \rowcolor（表格着色）
+
 %%% 文档开始
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
 
 \begin{abstract}
 
-Firstly,
+In the digital entertainment era, televised dance competitions blend professional judging with audience participation, yet the audience vote totals are usually hidden from viewers and contestants. This lack of transparency makes it difficult to understand whether weekly eliminations reflect dance quality, popularity, or both. To address this issue, we analyzed season-level and week-level competition data and built a modeling framework that infers unseen fan support and evaluates how different voting rules shape outcomes.
 
-Secondly,
+Firstly, we infer hidden fan support using a two part strategy. \textbf{Feasible-Set Model} quantifies uncertainty via elimination constraints, and \textbf{Likelihood Model} yields stable point reconstructions.
+Internal diagnostics show strong feasibility and consistency. Model A is feasible in \textbf{96.6 percent} of weeks and its representative point matches the observed elimination in \textbf{98.8 percent} of feasible weeks, while Model B matches observed eliminations in \textbf{97.7 percent} of weeks.
+A one week ahead sanity check over \textbf{213} eligible single-elimination weeks (excluding no/multi-elimination or withdrawal weeks) yields hit rates of \textbf{98.59 percent} for Percentage and \textbf{78.87 percent} for Rank.
+Uncertainty is quantified and remains nontrivial, with average interval width \textbf{0.1267} and normalized entropy mean \textbf{0.9344}.
 
-Thirdly,
+Next, we conduct \textbf{weekly counterfactual simulations} to compare two common aggregation rules, \textbf{Rank} and \textbf{Percentage}. Using inferred fan share estimates and confirming via a cross inference audit, Percentage shows stronger fan alignment, with mean $\rho_{fan}$ near 0.78 versus about 0.70 under Rank. The rules disagree in \textbf{18.94\%} of analysis weeks (single-elimination weeks after cleaning), and in those conflicts Percentage empirically retains the higher-fan-share contestant, indicating that Percentage structurally amplifies fan influence when judge scores are close and fan support is uneven.
 
-Finally,
+Thirdly, we fit a \textbf{mixed-effects model} to separate stable pro and contestant differences from week-to-week noise. In-sample fit reaches \textbf{RMSE 0.6075} for judges and \textbf{0.5740} for fans, and conditional $R^2$ remains substantially larger than marginal $R^2$ for both outcomes, showing that persistent random effects explain meaningful variance beyond observed covariates. This decomposition helps distinguish performance-related signals from long-run popularity or partnership advantages.
+
+Finally, we introduce \textbf{MARS-Soft+Disagreement}, a revised weekly elimination mechanism that adds limited protection when strong judging support conflicts with unusually low inferred fan support. Tuning on early seasons selects \textbf{$\alpha=0.20$, $\beta=0.20$, $p=2$}. On held-out seasons, the rule achieves \textbf{RescueRate 0.789} while keeping disruption moderate with \textbf{ChangeRate 0.385} and maintaining a small balance gap with \textbf{$\Delta\rho=0.210$}. With a nontrivial \textbf{FII 0.161}, the results suggest improved fairness and transparency without removing the meaningful role of audience participation.
+
 
 \end{abstract}
 
-
 \begin{keywords}
-keyword1, keyword2, keyword3
+Fan vote inference, Elimination simulation, Voting rule comparison, Hierarchical effects, Fairness oriented design
 \end{keywords}
 
 % 后面开始正文...
@@ -142,66 +164,65 @@ keyword1, keyword2, keyword3
 \section{Introduction}  % 一级标题
 
 \subsection{Problem Background}  % 二级标题
-Dancing with the Stars is a long-running competition in which judges assign performance scores and viewers cast votes that jointly determine weekly eliminations and the season champion.Because fan vote totals are not publicly released, it is difficult for the audience to understand or verify why certain contestants advance, especially when popularity and technical quality point to different outcomes. Past disputes and repeated rule adjustments in how scores and votes are combined show that small changes in the aggregation method can substantially alter eliminations and perceived fairness. Using the provided season-by-week judging data and contestant information, we can infer the hidden fan-vote signal, compare alternative combining rules, and  design a more fair and transparent system that still preserves audience engagement.
+Dancing with the Stars is a long-running competition in which judges assign performance scores and viewers cast votes that jointly determine weekly eliminations and the season champion. Because fan vote totals are not publicly released, it is difficult for the audience to understand or verify why certain contestants advance, especially when popularity and technical quality point to different outcomes. Past disputes and repeated rule adjustments in how scores and votes are combined show that small changes in the aggregation method can substantially alter eliminations and perceived fairness. Using the official season-by-week records in the 2026 MCM Problem C dataset, we infer hidden fan-vote signals, compare alternative combining rules, and design a fairer and more transparent system that still preserves audience engagement \cite{comap2026_mcmc,immc2026_page}.
 
 \subsection{Restatement of the Problem}
 
 We need to analyze the data provided by DWTS and answer the following questions:
 
 \begin{itemize}
-    \item \textbf{Task1} \quad Estimate weekly Fan Votes for Contestants  
+% --- Section 1.2: Replace the Task 1 bullet text ---
+    \item \textbf{Task 1: Estimate Weekly Fan Vote Shares}
     
-Build a model to estimate each contestant’s weekly intensity and count of fan votes; test whether the resulting rankings match eliminations using a consistency metric; quantify the uncertainty and how it varies by contestant and week.
-    \item \textbf{Task2} \quad Evaluate Two Official Mechanisms.
+Build a model to estimate each contestant’s weekly \emph{fan vote share} and a \emph{scale free} popularity signal. Check whether the implied rankings align with eliminations. Quantify uncertainty across contestants and weeks.
 
-Combine estimated votes with judges’ scores to simulate both official methods for every season; compare eliminations,final rankings and relative “fan-bias”; run controversy case studies and assess adding a judges’ bottom-two decision; recommend a future rule.
-    \item \textbf{Task3} \quad Analyze Pro Dancers and Traits Effects
+    \item \textbf{Task2: Evaluate Two Official Mechanisms} 
+
+Combine estimated \emph{fan vote shares} with judges’ scores to simulate both official scoring methods for each season. Compare eliminations, final rankings, and hand advantages. Study controversial cases and evaluate adding a judges’ bottom two decision. Recommend a future rule.
+    \item \textbf{Task3: Analyze Pro Dancers and Traits Effects} 
     
-Using full data, model how pro dancers and celebrity traits affect outcomes; compare their impacts on judges’ scores versus fan votes.
-     \item \textbf{Task4} \quad Optimize Competition System
+Use the full dataset to model how professional partners and celebrity traits affect outcomes. Compare effects on judges’ scores and on estimated \emph{fan vote shares}.
+     \item \textbf{Task4: Optimize Competition System}
 
-Propose a new ranking system that mathematically balances the trade-off between fairness and fan engagement; justify improvements with data-driven metrics and adoption rationale.
+Propose a new ranking system that balances fairness and fan engagement. Justify improvements with data driven metrics and a clear adoption rationale.
 \end{itemize}
 
 % Data Cleaning section (insert into Introduction)
 \subsection{Data Cleaning}
 
-Observing the provided data, several issues and corresponding treatments were identified:
+We identified recurring data-quality issues and applied rule-based cleaning, summarized in Table~\ref{tab:data_cleaning}.
 \begin{itemize}
-    \item We removed leading and trailing whitespace in text fields, normalized a misspelled category from \textbf{Beauty Pagent} to \textbf{Beauty Pageant}.
-    \item We treated judge-score zeros asmissing values while retaining a \textbf{zero\_placeholder} flag. 
+    \item \textbf{Missing values.} Judge-score entries equal to zero were set to \texttt{NaN}, and a \textbf{zero\_placeholder} flag was retained.
+    \item \textbf{Result parsing.} We parsed the results field into standardized outcome and timing indicators to support consistent modeling across weeks and seasons.
+    \item \textbf{Name standardization.} For \texttt{ballroom\_partner}, we preserved the raw string and extracted a standardized partner name and only one example is provided in the Table 1, while keeping week-specific notes as auxiliary metadata.
+    \item \textbf{Reshaping and checks.} Weekly judge scores were converted to a long-format table, then we verified key uniqueness, removed duplicates, and ran basic consistency checks.
 \end{itemize}
-
-We further decomposed the results field into structured variables such as \textbf{status, exit\_week}, and \textbf{exit\_week\_inferred}, and converted weekly judge scores into a long-format table for subsequent modeling.
-    
-After cleaning, the dataset changed from $421\times53$ to $421\times57$ with no duplicate rows.
 
 \begin{table}[htbp]
 \centering
-\small
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.15}
 \caption{Representative corrections in data cleaning.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.10\linewidth}
-                >{\raggedright\arraybackslash}p{0.24\linewidth}
-                >{\raggedright\arraybackslash}X
-                >{\raggedright\arraybackslash}X}
+\label{tab:data_cleaning}
+\begin{tabular}{lll}
 \toprule
 \rowcolor{HeaderGreen}
-Row & Field & Original & Cleaned \\
+Field & Original & Cleaned \\
 \midrule
-42  & \texttt{celebrity\_name} & Floyd Mayweather Jr. [space] & Floyd Mayweather Jr. \\
-32  & \texttt{celebrity\_industry} & Beauty Pagent & Beauty Pageant \\
-2   & \texttt{week4\_judge1\_score} & 0 & NaN \\
-2   & \texttt{week4\_judge2\_score} & 0 & NaN \\
-204 & \texttt{exit\_week} & 1 (inferred) & 2 (from results text) \\
+\texttt{week*\_judge*\_score} & 0 & NaN \\
+\texttt{exit\_week\_inferred} & 1 & 2 \\
+\texttt{ballroom\_partner} & raw string & standardized name \\
 \bottomrule
-\end{tabularx}
-\label{tab:data_cleaning}
+\end{tabular}
 \end{table}
 
+
 \subsection{Our Work}
-figure
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{workflow_flowchart_paperbg.pdf}
+  \caption{Workflow of our modeling framework.}
+  \label{fig:workflow}
+\end{figure}
 
 
 \section{Assumptions}  % 一级标题
@@ -210,161 +231,81 @@ To simplify our modeling framework while retaining the essential mechanisms of t
     \item \textbf{Assumption1}  The competition format and the vote–judge aggregation rule are stable within each season, and eliminations follow the stated mechanism with ties resolved consistently.
 
     \item \textbf{Assumption2} After cleaning, the dataset is reliable and internally consistent; judge-score zeros are post-elimination placeholders treated as missing, and missing judge entries reflect format or schedule differences rather than true zeros.
-    \item \textbf{Assumption3} Weekly fan support is represented by nonnegative relative vote shares that sum to one across all active contestants in the same week; within each week, a higher share indicates stronger audience support.
+    \item \textbf{Assumption3} In week $t$, fan support is modeled by nonnegative vote shares
+    $\mathbf{p}_t=\{p_{i,t}\}_{i=1}^{n_t}$ satisfying $\sum_{i=1}^{n_t} p_{i,t}=1$.
+    Since the weekly total number of fan votes is unobserved, the model identifies only relative support.
+    
     \item \textbf{Assumption4} Judge evaluations provide an informative signal that is comparable within the same week after normalization; cross-week comparisons rely primarily on within-week ranks or percentiles due to possible score-scale shifts.
     \item \textbf{Assumption5} The inverse problem may admit multiple fan-vote allocations consistent with observed eliminations; therefore, we report uncertainty using credible intervals or entropy rather than claiming a unique true vote total.
 
 \end{itemize}
 
 % Notations section with automatic page breaks
-\input{section_3_notations_longtable_clean}
+\input{section_3_notations_revised}
 
-\section{Model\ \uppercase\expandafter{\romannumeral 1}:Fan Vote Inference via Feasible-Set and Likelihood Models}  % 一级标题 
-
-% Model I (Task 1) description: insert under \section{Model I} -> \subsection{Description}
-\subsection{Model Overview and Construction}
-
-\textbf{Goal.} Fan votes are unobserved. For each week we infer a point estimate of fan vote share
-and a feasible interval consistent with eliminations. The model is defined for one week and repeated
-across all weeks.
-
-\textbf{One week setup.} Let A be the active set and E be the eliminated set in the week. We denote
-fan vote share, judge score, normalized judge signal, and combined score by a consistent notation
-throughout the section.
-
-\paragraph{Judge signal.} Within each week we standardize the judge scores and apply a temperature
-softmax so that the judge signal becomes a probability distribution over active contestants. The
-temperature controls how sharply judge score gaps are emphasized.
-
-\paragraph{Combined score.} We combine judge signal and fan vote share using a convex mixture with
-weight w on the judge signal and one minus w on the fan share. This combined score is the quantity
-used to rank elimination risk.
-
-\paragraph{Elimination likelihood and estimation.} Lower combined score implies higher elimination
-risk. We use a Plackett Luce style likelihood for multi elimination weeks and maximize it with a
-temporal smoothness penalty to obtain weekly point estimates as Model B. Separately, the statement
-that eliminated contestants must be among the weakest yields linear inequality constraints on fan
-shares. Solving these constraints on the simplex gives feasible intervals for each contestant as
-Model A, followed by week to week smoothing. Full details and optimization steps are provided in
-the Appendix.
+\input{model1_task1_section_revised_en_concise_no_parentheses_fig2_in_model_overview}
 
 
-% Prediction section: Consistency (Task 2) + Certainty (Task 3)
-\subsection{Validation and Uncertainty Quantification}
-
-\subsubsection*{Consistency metric}
-We evaluate whether estimated fan votes reproduce weekly eliminations. For each week, the model is
-consistent if the observed eliminated contestants fall among the lowest combined scores. The results
-below are in sample reconstruction diagnostics rather than out of sample prediction.
-
-\begin{table}[htbp] %%%%table 3
-\centering
-\small
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Consistency diagnostics for elimination reconstruction.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth}}
-\toprule
-\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Rate} & \textbf{Success Total} \\
-\midrule
-Model B consistency rate & 97.7\% & 258 of 264 \\
-Model A selected point validity rate & 98.8\% & 252 of 255 \\
-Model A feasibility rate & 96.6\% & 255 of 264 \\
-\bottomrule
-\end{tabularx}
-
-\label{tab:consistency_summary}
-\end{table}
-
-All infeasible weeks are withdrawal or no elimination anomalies. Excluding these weeks yields
-255 of 255 feasible weeks. The scatter of judge signal versus relative fan share shows a positive
-but saturating relationship with substantial dispersion. This supports a soft ranking likelihood
-rather than a hard cutoff.
-
-% TikZ figure exported by matlab2tikz (requires pgfplots in main preamble)
-\begin{figure}[htbp] %%%figure 1
-  \centering
-  \makebox[\textwidth][c]{\input{Fig_FanVsJudge.tikz}}
-  \caption{Relationship between judge signal and relative fan share.}
-  \label{fig:fan_vs_judge}
-\end{figure}
-
-\subsubsection*{Certainty metric}
-We quantify certainty using the width of Model A feasible intervals and the entropy of Model B
-vote-share distributions. Interval width measures how tightly elimination constraints pin down
-$p_{i,s,t}$; entropy reflects the concentration of estimated fan support in each week.
-Table~\ref{tab:certainty_summary} reports summary statistics.
-
-\begin{table}[htbp] %%%table 4
-\centering
-\small
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Certainty metrics for Task 3.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\linewidth}}
-\toprule
-\rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Value} & \textbf{Weeks} \\
-\midrule
-Model A interval width mean & 0.1272 & 255 \\
-Model A interval width median & 0.1237 & 255 \\
-Model B entropy (mean) & 1.9617 & 264 \\
-Smoothing bound $\delta_{\text{smooth}}$ & 0.0619 & 264 \\
-Initialization bound $\delta_{\text{start}}$ & 0.0780 & 264 \\
-Smooth-conflict rate & 0.00046 & 264 \\
-\bottomrule
-\end{tabularx}
-\label{tab:certainty_summary}
-\end{table}
-
-
-
-
-\input{section_4_3_task4_impact_violin_v4_1}
 \input{section5_all}
+\input{task4}
 \input{section7_all}
 
+
 \section{Model Sensitivity Analysis}  % 一级标题
+\input{section_sensitivity}
 
-\section{Evaluate of the Mode}  % 一级标题
+\section{Overall Model Evaluation}  % 一级标题
+\input{section_9_model_evaluation}
 
-\section{Strengths and weaknesses}  % 一级标题
-
-\subsection{Strengths}  % 二级标题
-
-\begin{enumerate}
-    \item 
-    \item 
-    \item 
-\end{enumerate}
-
-\subsection{Weaknesses And Further discussions}
-
-\begin{enumerate}
-    \item 
-    \item 
-    \item 
-\end{enumerate}
-
-\subsection{Conclusion}
+\input{references}
 %%%%%%%%%%%%%%%%%%%%%%% 正文结束 %%%%%%%%%%%%%%%%%%%%%%%
-\bibliographystyle{unsrt}
-\IfFileExists{refs.bib}{%
-  \bibliography{refs}%
-}{%
-  \begin{thebibliography}{9}
-  \bibitem{placeholder}References are omitted in this draft.
-  \end{thebibliography}
-}
-
-
-
-\begin{memo}[Memorandum]  % 建议书
+\clearpage
+\addcontentsline{toc}{section}{Memorandum}
+\begin{memo}[Memorandum]  % memorandum
 Dear Madam or Sir,
 
-	This is a memorandum.
+This memorandum provides evidence-based recommendations for improving the fairness and transparency of weekly eliminations while preserving meaningful audience influence. Because fan votes are not directly observed, we combine the published judges' totals with statistically inferred fan-support signals to audit how different aggregation rules behave under the same information set. We focus on practical questions that matter to viewers and producers, including when outcomes become sensitive to popularity, when rules disagree on who should leave, and how often those disagreements would change eliminations.
 
-%...正文结尾...
+Our analysis is designed to support decision-making rather than to replace creative or production judgment. We summarize the key patterns that consistently appear across weeks and seasons, translate them into measurable weekly indicators, and propose a minimal-change adjustment that can be piloted without redesigning the entire format. The recommendations below are organized to offer a preferred path and a conservative fallback, along with a short implementation checklist and risk mitigations to support clear communication with the public.
 
+
+
+\textbf{Key findings.}
+\begin{itemize}
+    \item \textbf{Fan-vote inference is usable for week-level decisions.} Feasible reconstructions exist for almost all weeks, and the inferred shares are consistent with observed eliminations in the vast majority of cases. Uncertainty remains material, which supports transparent reporting rather than hidden fan totals.
+    \item \textbf{Percentage aggregation tends to amplify fan influence.} Conflicts with rank-based outcomes occur regularly, and when judge scores are close the percentage method typically favors higher-fan-share contestants.
+    \item \textbf{The proposed rule improves judge-elite protection without removing fan impact.} On held-out seasons it rescues more judge-top contestants while keeping disruption moderate and fan influence meaningful.
+    \item \textbf{Pro/celebrity effects are persistent.} Mixed-effects results indicate stable partnership and contestant heterogeneity beyond observable traits.
+\end{itemize}
+
+\textbf{Primary recommendation.} 
+
+Adopt \textbf{MARS-Soft+Disagreement} as the weekly elimination rule. It preserves the rank-based backbone but adds a small, gated protection only when judges strongly favor a contestant who is under-supported by fans.
+
+\textbf{If you only do one thing.} Run a \textbf{one-season pilot} of MARS-Soft+Disagreement and publish a short weekly transparency report (fan-alignment, conflict flags, rescue events).
+
+\textbf{Minimal-change fallback (if rule changes must be conservative).}
+\begin{itemize}
+    \item Return to \textbf{Rank aggregation} as the default (reduces structural fan amplification).
+    \item Expand judge review from \textbf{Bottom2} to \textbf{Bottom3} so judge intervention can activate when fan shocks are extreme.
+\end{itemize}
+
+\textbf{Implementation checklist (MARS).}
+\begin{enumerate}
+    \item Compute weekly ranks of judges and fan shares (rank $1$ = best).
+    \item Apply the MARS score with calibrated parameters in Section~\ref{sec:model4}.
+    \item Eliminate the largest $S_i$ (risk score), with deterministic tie-breaks: worse judge rank, worse fan rank, lower judge total, lower fan share.
+    \item Track four weekly KPIs: RescueRate, $\Delta\rho$, ChangeRate, and FII.
+\end{enumerate}
+
+\textbf{Risks and mitigations.}
+\begin{itemize}
+    \item \textbf{Perceived reduction of fan power.} Mitigate by publishing fan-impact metrics to show the fan vote remains influential.
+    \item \textbf{Edge cases (multi-elimination weeks).} Use the same rule but eliminate the top-$k$ largest $S_i$; disclose any special weeks.
+    \item \textbf{Public skepticism.} Pair the pilot with a short explainer and a simple dashboard: ``what changed this week and why.''
+\end{itemize}
+
+We hope that our model can assist decision-makers in evaluating voting mechanisms, improving fairness, and designing more transparent and robust weekly rules. While no rule can eliminate uncertainty, careful analysis and principled design can reduce bias and enhance audience trust. We wish you success in balancing fairness, entertainment, and public engagement.
 
 \vspace{1em}
 \begin{flushright}
@@ -375,9 +316,6 @@ Team 2627351
 
 \begin{appendices}  % 附录
 \input{appendix_task4_fixed_effects_full_v2}
-\section*{A}  % 一级标题
-
-\section*{B}  % 一级标题
 
 \end{appendices}  % 附录结束
 

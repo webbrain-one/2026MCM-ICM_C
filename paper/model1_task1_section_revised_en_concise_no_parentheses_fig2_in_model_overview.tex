@@ -1,4 +1,4 @@
-\section{Model\ \uppercase\expandafter{\romannumeral 1}: Fan Vote Inference via Feasible-Set and Likelihood Models}\label{sec:model1_fanvote}
+\section{ Fan Vote Inference via Feasible-Set and Likelihood Models}\label{sec:model1_fanvote}
 
 \subsection{Model Overview and Construction}
 \subsubsection{Workflow of Our Models}
@@ -15,15 +15,16 @@
 
 \subsection{Diagnostic Plot for Judge Signal and Fan Share}
 
-We run the inference pipeline once on the cleaned weekly dataset to produce a diagnostic view of how judge information relates to the fan component implied by eliminations. For each week we construct a within week judge signal from judge totals using two definitions, percent based and rank based, standardize within the week, and convert to shares via a softmax transform. We then fit a preliminary Model B to infer fan shares for active contestants and form relative fan share by multiplying by the number of active contestants. Figure~\ref{fig:Fig1_FanVsJudge} plots judge signal against relative fan share with a binned mean curve.
-
-\begin{figure}[htbp]
+\begin{figure}[!b]
 \centering
-\includegraphics[width=\linewidth]{Fig1_FanVsJudge.pdf}
+\includegraphics[width=0.90\linewidth]{Fig1_FanVsJudge.pdf}
 \caption{Relationship between judge signal and relative fan share}
 \label{fig:Fig1_FanVsJudge}
 \end{figure}
-\FloatBarrier
+
+We run the inference pipeline once on the cleaned weekly dataset to produce a diagnostic view of how judge information relates to the fan component implied by eliminations. For each week we construct a within week judge signal from judge totals using two definitions, percent based and rank based, standardize within the week, and convert to shares via a softmax transform. We then fit a preliminary Model B to infer fan shares for active contestants and form relative fan share by multiplying by the number of active contestants. Figure~\ref{fig:Fig1_FanVsJudge} plots judge signal against relative fan share with a binned mean curve.
+
+
 
 The binned trend rises slightly at low to mid signal, then levels off and mildly declines at higher signal, while dispersion remains large. This suggests judge scores alone do not deterministically represent fan support, so we use a soft combination of judge signal and a latent fan component and rely on elimination constraints for inference with uncertainty reporting. The similarity across the two signal definitions indicates the pattern is robust.
 
@@ -31,53 +32,111 @@ The binned trend rises slightly at low to mid signal, then levels off and mildly
 
 \subsubsection{Consistency metric}
 
-We check whether the inferred fan votes reproduce the observed weekly eliminations. A week is counted as consistent if the contestants in $E_{s,t}$ appear among the lowest combined scores under the estimated fan shares.
+% --- Section 4.3.1: Terminology alignment ---
+We check whether fan share estimates inferred under a specified aggregation rule can reproduce the observed weekly eliminations.
+A week is counted as consistent for a given rule if the contestants in $E_{s,t}$ appear among the lowest combined scores computed using the fan shares inferred under that same rule.
 
-Table~\ref{tab:consistency_summary} reports three diagnostics that separate reconstruction accuracy, constraint feasibility, and robustness to representative point selection. Model B consistency rate is the share of weeks whose eliminations are recovered by the point estimate. Model A feasibility rate is the share of weeks whose linear constraints admit at least one fan share vector. Model A selected point validity rate is the share of feasible weeks where the chosen representative solution also recovers eliminations.
 
-Agreement is high across all metrics. Model B matches eliminations in 258 of 264 weeks. Model A is feasible in 255 of 264 weeks, and among feasible weeks the representative solution remains consistent in 252 of 255 weeks. The small gap between feasibility and selected point validity suggests that ambiguity within the feasible set rarely changes the implied elimination order. Most infeasible weeks coincide with withdrawals or weeks without eliminations, so excluding these special cases yields feasibility in all remaining weeks.
+Table~\ref{tab:consistency_summary} reports three internal diagnostics that separate elimination consistency, constraint feasibility, and sensitivity to the representative point choice.
+These diagnostics quantify whether the inferred shares satisfy the elimination logic and whether a selected representative solution remains consistent within the feasible set.
+They do not measure predictive accuracy because the weekly eliminations are part of the information used to infer fan shares. Specifically, $EC_B$ is the share of weeks where the Model B point estimate reproduces the observed eliminations, $FR_A$ is the share of weeks where the Model A constraints admit at least one feasible solution, and $VR_A$ is the share of feasible weeks where the selected representative solution also reproduces eliminations.
 
-\begin{table}[!htbp] %%%%table 3
+
+Agreement is high across all metrics. Model B matches eliminations in \textbf{258 of 264} weeks. Model A is feasible in \textbf{255 of 264} weeks, and among feasible weeks the representative solution remains consistent in \textbf{252 of 255} weeks. The small gap between feasibility and selected point validity suggests that ambiguity within the feasible set rarely changes the implied elimination order. Most infeasible weeks coincide with withdrawals or weeks without eliminations, so excluding these special cases yields feasibility in all remaining weeks.
+
+\begin{table}[H]
 \centering
+\caption{Feasibility and internal consistency diagnostics for elimination constraints.}
+\label{tab:consistency_summary}
 \small
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Consistency diagnostics for elimination reconstruction.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth}}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{lcc}
 \toprule
 \rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Rate} & \textbf{Success Total} \\
 \midrule
-Model B consistency rate & 97.7\% & 258 of 264 \\
-Model A selected point validity rate & 98.8\% & 252 of 255 \\
-Model A feasibility rate & 96.6\% & 255 of 264 \\
+$EC_B$ & 97.7\% & 258 of 264 \\
+$VR_A$ & 98.8\% & 252 of 255 \\
+$FR_A$ & 96.6\% & 255 of 264 \\
 \bottomrule
-\end{tabularx}
-\label{tab:consistency_summary}
+\end{tabular}
 \end{table}
+
 
 
 \subsubsection{Certainty metric}
 
-We quantify uncertainty using two complementary measures in Table~\ref{tab:certainty_summary}. Model A interval widths describe how tightly the elimination constraints pin down weekly fan shares. Model B entropy measures vote concentration, where lower entropy indicates more concentrated support. Interval widths near 0.12 indicate moderate ambiguity, and entropy near 1.96 indicates that support is spread across several contestants. The smooth conflict rate is close to zero, so smoothing almost never contradicts the within week feasible set.
+We quantify identification uncertainty using interval width from Model A and dispersion using normalized entropy from Model B.
 
-\begin{table}[!htbp] %%%table 4
+\begin{equation}
+\bar w=\mathrm{mean}\!\left(U_{i,s,t}-L_{i,s,t}\right)
+\end{equation}
+
+\begin{equation}
+\bar{\tilde H}=\mathrm{mean}\!\left(\frac{-\sum_{i=1}^{n_{s,t}} p_{i,s,t}\log p_{i,s,t}}{\log n_{s,t}}\right)
+\end{equation}
+
+\noindent\textit{Symbols.} $L_{ist}$ and $U_{ist}$ are feasible lower and upper bounds of Model A fan share for contestant i in season s week t. $p_{ist}$ is the Model B point estimate and $n_{st}$ is the number of active contestants. The mean operator averages $U_{ist}-L_{ist}$ over all feasible contestant week pairs and averages normalized entropy over all eligible weeks.
+
+
+Across feasible contestant week pairs, interval width has P10 \textbf{0.1226}, P50 \textbf{0.1226}, and P90 \textbf{0.1557}, while normalized entropy across weeks has P10 \textbf{0.8429}, P50 \textbf{0.9542}, and P90 \textbf{0.9901}.
+
+
+\begin{table}[H] %%%table 4
 \centering
+\caption{Certainty metrics}
+\label{tab:certainty_summary}
 \small
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Certainty metrics for Task 3.}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.46\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.16\linewidth}}
+\setlength{\tabcolsep}{16pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lcc}
 \toprule
 \rowcolor{HeaderGreen} \textbf{Metric} & \textbf{Value} & \textbf{Weeks} \\
 \midrule
-Model A interval width mean & 0.1272 & 255 \\
-Model A interval width median & 0.1237 & 255 \\
-Model B entropy mean & 1.9617 & 264 \\
-Smoothing bound $\delta_{\text{smooth}}$ & 0.0619 & 264 \\
-Initialization bound $\delta_{\text{start}}$ & 0.0780 & 264 \\
-Smooth conflict rate & 0.00046 & 264 \\
+$\bar{w}$ & 0.1267 & 255 \\
+$\tilde{H}$ & 0.9344 & 264 \\
+$\delta_{\mathrm{smooth}}$ & 0.0619 & 264 \\
+$\delta_{\mathrm{start}}$ & 0.0780 & 264 \\
+$CR$ & 0.00046 & 264 \\
 \bottomrule
-\end{tabularx}
-\label{tab:certainty_summary}
+\end{tabular}
 \end{table}
+
 \FloatBarrier
+
+\subsubsection{Cross rule robustness check}
+Because the elimination constraints depend on the aggregation rule, fan share inference is rule conditional.
+To reduce circularity in later rule comparisons, we infer two fan share sets for every week.
+One set is inferred under Rank constraints and the other set is inferred under Percentage constraints.
+In Section 5, we cross apply these two inputs when auditing rules and report whether directional conclusions persist under both inference settings.
+
+\subsubsection{One week ahead predictive check}
+To validate predictive performance without using the current week elimination outcome, we conduct a one week ahead check.
+Eligible weeks are those with a single elimination, complete $t-1$ fan share estimates for all contestants active in week $t$, and no withdrawals or multi-elimination formats.
+For each eligible week, we take the inferred fan shares from week $t-1$, restrict to contestants active in week $t$, renormalize shares to sum to one, and combine with the observed judges totals to predict the eliminated contestant under each rule.
+
+We evaluate predictive quality using two metrics.
+Hit rate is the fraction of weeks where the predicted elimination matches the true elimination.
+Average eliminated predicted rank is the average rank position of the true eliminated contestant under the predicted combined score ordering, where rank one denotes the lowest predicted combined score.
+
+We use 213 eligible weeks with available week $t-1$ shares for all active contestants.
+Under the Percentage rule, the hit rate is \textbf{98.59} percent and the average eliminated predicted rank is \textbf{1.0141}.
+Under the Rank rule, the hit rate is \textbf{78.87} percent and the average eliminated predicted rank is \textbf{1.1737}.
+This check should be viewed as a limited sanity test rather than a fully out-of-sample forecast because the week $t-1$ shares are inferred under rule-dependent constraints.
+\begin{table}[H]
+\centering
+\caption{One week ahead predictive check summary}
+\label{tab:oneweek_predictive_check}
+\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{HeaderGreen}
+Rule & Weeks & Hit rate percent & Avg eliminated predicted rank \\
+\midrule
+Percentage & 213 & 98.59 & 1.0141 \\
+Rank & 213 & 78.87 & 1.1737 \\
+\bottomrule
+\end{tabular}
+\end{table}

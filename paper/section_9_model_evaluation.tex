@@ -1,0 +1,15 @@
+
+\subsection{Strengths}
+\begin{enumerate}
+\item \textbf{Reliable week-level reconstruction.} The inference framework consistently recovers elimination patterns and yields stable week-level fan-support estimates, enabling transparent analysis when votes are unobserved.
+\item \textbf{Clear mechanism diagnosis for rule behavior.} The counterfactual audit isolates how aggregation rules differ and provides consistent directional evidence on when and why fan influence is amplified.
+\item \textbf{Practical policy evaluation and interpretability.} The proposed rule is simple, predictable under disagreement, and enables fairness comparisons without full-season simulation.
+\end{enumerate}
+
+\subsection{Weaknesses}
+\begin{enumerate}
+\item \textbf{Limited cross-season transferability.} Performance degrades under season-blocked settings, suggesting temporal instability across eras and the need for recalibration when forecasting across seasons.
+\item \textbf{Sensitivity to modeling choices for uncertainty.} Metrics that rely on the assumed perturbation or uncertainty model should be viewed as relative indicators for comparing rules, not as absolute measurements.
+\item \textbf{Dependence on the assumed aggregation rule.} Fan-share inference is rule-conditional; we mitigate this via cross-inference under Rank and Percentage, but some structural sensitivity remains.
+\end{enumerate}
+

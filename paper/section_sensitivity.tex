@@ -1,0 +1,89 @@
+\subsection{Fan-Vote Inference}
+\subsubsection*{Initial values and sensitivity ranges}
+We vary judge-weight, softmax temperature, and cross-week smoothing bounds around calibrated values, following standard local perturbation logic in sensitivity analysis \cite{hastie2009,gelman2013}.
+\begin{table}[H]
+\centering
+\caption{Initial values and sensitivity ranges for fan-vote inference.}
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{HeaderGreen}
+\textbf{Parameter} & \textbf{Baseline} & \textbf{Lower} & \textbf{Upper} \\
+\midrule
+$W_{\text{judge}}$ & 0.30  & 0.30  & 0.70 \\
+$\mathrm{TEMP\_K}$ & 5.0   & 2.0   & 20.0 \\
+$\delta_{\mathrm{smooth}}$ & 0.0619 & 0.0371 & 0.0866 \\
+$\delta_{\mathrm{start}}$  & 0.0780 & 0.0468 & 0.1093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection*{Results and observations}
+When $W_{\text{judge}}$ increases, consistency decreases. Specifically, as $W_{\text{judge}}$ rises from \textbf{0.3} to \textbf{0.7}, consistency drops from \textbf{0.947} to \textbf{0.739} and then to \textbf{0.496}, indicating that the estimate is most sensitive to the judge weight. A higher \texttt{TEMP\_K} increases consistency; for instance, consistency is \textbf{0.826} at $\texttt{TEMP\_K}=2$ and \textbf{0.996} at $\texttt{TEMP\_K}=20$. The $\delta$-grid exhibits a smooth trade-off, and $\delta_{\text{smooth}}\approx \textbf{0.0619}$ lies in a flat, feasible region. Overall, temperature and smoothing parameters mainly shift uncertainty bounds without breaking feasibility.
+
+\subsection{Pros \& Traits Impact}
+\subsubsection*{Initial values and sensitivity ranges}
+We change outcome definitions by comparing week-standardized with season-standardized judges' scores and by comparing $p_B$-based with $p_A$-based fan outcomes, and we use season-blocked validation. This tests whether conclusions are stable under plausible specification choices \cite{gelman2013}.
+
+\subsubsection*{Results and observations}
+\begin{table}[htbp]
+\centering
+\caption{Robustness summary for pros and traits}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xcc}
+\toprule
+\rowcolor{HeaderGreen}
+Item & Judges & Fans \\
+\midrule
+RMSE --- In-Sample & 0.607 & 0.574 \\
+RMSE --- Season CV & 0.923 & 0.716 \\
+EC --- In-Sample & 0.364 & 0.580 \\
+EC --- Season CV & 0.227 & 0.258 \\
+\midrule
+$\mathbf{R}^{2}_{\mathrm{base}}$ & 0.238 / 0.604 & 0.132 / 0.320 \\
+$\mathbf{R}^{2}_{\mathrm{rob}}$  & 0.537 / 0.719 & 0.068 / 0.310 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt} % distance between bottomrule and note
+\begin{minipage}{\linewidth}
+\footnotesize\textit{Note. $\mathbf{R}^2$ is reported as $R^2_{\text{marg}}/R^2_{\text{cond}}$. In-sample metrics are computed on the data used for fitting, while Season CV uses season-blocked cross-validation that holds out entire seasons for evaluation.}
+\end{minipage}
+\label{tab:robust_pros_traits}
+\end{table}
+\FloatBarrier
+
+Table~\ref{tab:robust_pros_traits} shows that conditional $R^2$ is much larger than marginal $R^2$ under both baseline and robust outcomes, implying that random effects for pros and celebrities consistently explain substantial variance. Season-blocked validation increases RMSE to \textbf{0.923} for judges and \textbf{0.716} for fans and reduces elimination consistency, reflecting degraded generalization when entire seasons are held out.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\IfFileExists{Fig1_season_cv_rmse_v3.pdf}{%
+  \includegraphics[width=\linewidth]{Fig1_season_cv_rmse_v3.pdf}%
+}{%
+  \input{Fig1_season_cv_rmse_v3.tikz}%
+}
+\caption{Season-blocked RMSE by season}
+\label{fig:season_rmse}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\IfFileExists{Fig2_season_cv_elim_v3.pdf}{%
+  \includegraphics[width=\linewidth]{Fig2_season_cv_elim_v3.pdf}%
+}{%
+  \input{Fig2_season_cv_elim_v3.tikz}%
+}
+\caption{Elimination consistency by season}
+\label{fig:season_elim}
+\end{minipage}
+\end{figure}
+To further support these aggregate results, Figure~\ref{fig:season_rmse} plots season-wise RMSE and Figure~\ref{fig:season_elim} plots season-wise elimination consistency under season-blocked validation. Both figures exhibit clear cross-season variability, and several seasons show simultaneously higher RMSE and lower consistency, matching the direction of change summarized in Table~\ref{tab:robust_pros_traits}.
+
+Overall, the season-level breakdown corroborates the robustness summary: age remains negative, and the week coefficient is most sensitive to normalization.

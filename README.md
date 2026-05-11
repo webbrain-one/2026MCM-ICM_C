@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="F_Award_2627351.png" width="680" alt="2026 MCM Finalist Certificate"/>
-</p>
+<h1 align="center">Behind the Ballroom Scores:<br/>Reconstructing Fan Voting and Designing Fairer Rules for DWTS</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/MCM/ICM-2026-blue?style=flat-square" alt="MCM/ICM 2026"/>
@@ -10,9 +8,11 @@
   <img src="https://img.shields.io/badge/School-Hunan_University-red?style=flat-square" alt="Hunan University"/>
 </p>
 
-<h1 align="center">Behind the Ballroom Scores:<br/>Reconstructing Fan Voting and Designing Fairer Rules for DWTS</h1>
-
 <p align="center"><b>2026 MCM/ICM Problem C | Finalist (F) Award | Team 2627351 | 湖南大学</b></p>
+
+<p align="center">
+  <img src="F_Award_2627351.png" width="480" alt="2026 MCM Finalist Certificate"/>
+</p>
 
 <p align="center">
   论文全文: <a href="2627351_submitted_paper.pdf"><code>2627351_submitted_paper.pdf</code></a>
@@ -26,10 +26,10 @@
 
 本文围绕四个核心任务展开研究:
 
-- **Task 1**: 提出 Feasible-Set (Model A) + Plackett-Luce 似然 (Model B) 双模型框架，从淘汰结果逆推每周隐含的观众投票份额，并量化估计不确定性。Model A 可行率 96.6%，可行周代表解与实际淘汰一致率 98.8%。
-- **Task 2**: 构建逐周反事实模拟器，在相同输入下比较 Rank、Percentage、Bottom2 三种规则的淘汰差异。发现 Percentage 规则的 fan alignment ($\rho$=0.778) 显著高于 Rank ($\rho$=0.699)，18.94% 的周产生不同淘汰，并通过「方差吞噬」机制解释了 Percentage 规则的 fan amplification 现象。
-- **Task 3**: 建立混合效应模型分离职业舞者与名人特征对评委评分和观众投票的影响。发现职业舞者效应对评委评分的影响显著强于对观众投票的影响（$R^2_{\text{cond}}$ 分别为 0.6035 和 0.3202），年龄和行业类别在两个结果上呈现不同模式。
-- **Task 4**: 设计 MARS-Soft+Disagreement 新淘汰规则，在保留观众影响力的同时对评委高分但观众低排名的选手进行定向保护。最优参数 $\alpha$=0.20, $\beta$=0.20, $p$=2，测试集 RescueRate 1.000，ChangeRate 0.304。
+- **Task 1**: 提出 Feasible-Set (Model A) + Plackett-Luce 似然 (Model B) 双模型框架，从淘汰结果逆推每周隐含的观众投票份额，并量化估计不确定性。Model A 可行率 96.6%，可行周代表解与实际淘汰一致率 98.8%。Model B 匹配淘汰 97.7%。一周前瞻 sanity check 在 213 周上 Percentage 命中率 98.59%，Rank 命中率 78.87%。
+- **Task 2**: 构建逐周反事实模拟器，在相同输入下比较 Rank、Percentage、Bottom2 三种规则的淘汰差异。发现 Percentage 规则的 fan alignment ($\rho \approx 0.78$) 显著高于 Rank ($\rho \approx 0.70$)，18.94% 的周产生不同淘汰，并通过「方差吞噬」机制解释了 Percentage 规则的 fan amplification 现象。
+- **Task 3**: 建立混合效应模型分离职业舞者与名人特征对评委评分和观众投票的影响。发现职业舞者效应对评委评分的影响显著强于对观众投票的影响（$R^2_{\mathrm{cond}}$ 分别为 0.6035 和 0.3202），年龄和行业类别在两个结果上呈现不同模式。
+- **Task 4**: 设计 MARS-Soft+Disagreement 新淘汰规则，在保留观众影响力的同时对评委高分但观众低排名的选手进行定向保护。最优参数 $\alpha=0.20$, $\beta=0.20$, $p=2$，测试集 RescueRate 0.789，ChangeRate 0.385，$\Delta\rho=0.210$，FII = 0.161。
 
 **关键词**: 观众投票推断、反事实分析、混合效应模型、评分规则设计、DWTS
 
@@ -52,7 +52,7 @@
 > **目标**: 从淘汰约束和评委评分逆推每周隐含的观众投票份额
 
 <p align="center">
-  <img src="paper/model_flowchart_transparent.png" width="580" alt="Task 1 Model Flowchart"/>
+  <img src="paper/model_flowchart.png" width="580" alt="Task 1 Model Flowchart"/>
 </p>
 
 **双模型框架**:
@@ -61,17 +61,24 @@
 
 **核心公式**:
 
-$$S_i = w \cdot \sigma_i + (1-w) \cdot p_i$$
+$$C_{i,s,t} = W \cdot J_{i,s,t} + (1-W) \cdot p_{i,s,t}$$
 
-其中 $\sigma_i$ 为评委信号（softmax 标准化），$p_i$ 为观众投票份额，$w$ 为权重参数。
+其中 $J_{i,s,t}$ 为评委信号（softmax 标准化），$p_{i,s,t}$ 为观众投票份额，$W$ 为权重参数。
 
 | 指标 | 数值 |
 |------|------|
-| Model A 可行率 | 96.6% (255/264 周) |
-| Model A 代表解一致率 | 98.8% (252/255 周) |
-| Model B 一致率 | 97.7% (258/264 周) |
-| 平均区间宽度 | 0.1272 |
-| Model B 熵均值 | 1.9617 |
+| Model A 可行率 ($FR_A$) | 96.6% (255/264 周) |
+| Model A 代表解一致率 ($VR_A$) | 98.8% (252/255 周) |
+| Model B 一致率 ($EC_B$) | 97.7% (258/264 周) |
+| 平均区间宽度 ($\bar w$) | 0.1267 |
+| 归一化熵均值 ($\tilde H$) | 0.9344 |
+
+**一周前瞻预测检查** (213 个符合条件的单淘汰周):
+
+| 规则 | 命中率 | 平均被淘汰预测排名 |
+|------|--------|-------------------|
+| Percentage | 98.59% | 1.0141 |
+| Rank | 78.87% | 1.1737 |
 
 **代码**: [`src/model_task1.py`](src/model_task1.py) | **结果**: [`results/task1/`](results/task1/) | **图表**: [`figures/task1/`](figures/task1/)
 
@@ -94,9 +101,9 @@ $$S_i = w \cdot \sigma_i + (1-w) \cdot p_i$$
 | **Judges' Save (Bottom2)** | 先按 $S^B_i$ 选底部2人 | 评委选择保留 |
 
 **关键发现**:
-- Percentage 平均 fan alignment $\rho$=0.778，Rank 为 0.699
+- Percentage 平均 fan alignment $\rho_{\mathrm{fan}} = 0.7770$（$F^P$ 输入）/ $0.7827$（$F^R$ 输入），Rank 为 $0.6998$ / $0.6976$
 - 264 周中 50 周 (18.94%) 两种规则产生不同淘汰
-- 所有冲突周中，Percentage 均保留了 fan share 更高的选手（100% 方向性）
+- 所有冲突周中，Percentage 均保留了 fan share 更高的选手（50/50，100% 方向性）
 - **方差吞噬 (Variance Engulfing)**: 评委分数相对集中时，fan share 差异主导 Percentage 规则的淘汰决策
 
 **政策建议**: (1) 回归 Rank 聚合以减少结构性 fan amplification；(2) 扩大评委干预范围（如 Bottom3）
@@ -120,11 +127,11 @@ $$y^F = \beta_0^F + \mathbf{x}^\top \boldsymbol{\beta}^F + \alpha_s + u_p + u_c 
 | 指标 | Judges | Fans |
 |------|--------|------|
 | RMSE | 0.6075 | 0.5740 |
-| $R^2_{\text{marg}}$ | 0.2376 | 0.1324 |
-| $R^2_{\text{cond}}$ | 0.6035 | 0.3202 |
+| $R^2_{\mathrm{marg}}$ | 0.2376 | 0.1324 |
+| $R^2_{\mathrm{cond}}$ | 0.6035 | 0.3202 |
 
 **关键发现**:
-- $R^2_{\text{cond}} \gg R^2_{\text{marg}}$: 职业舞者和名人的持续差异远超可观测协变量的解释力
+- $R^2_{\mathrm{cond}} \gg R^2_{\mathrm{marg}}$: 职业舞者和名人的持续差异远超可观测协变量的解释力
 - 职业舞者效应对评委评分的影响强于对观众投票的影响
 - 年龄对两个结果均为负效应；部分行业类别（如 Model）在两个结果上一致为负，而另一些（如 Athlete）仅对评委为负
 
@@ -165,10 +172,10 @@ $$S_i = S^0_i - \lambda_t \cdot g_i \cdot d_i, \quad \lambda_t = \beta n$$
 
 | 数据集 | 周数 | RescueRate | $\Delta\rho$ | ChangeRate |
 |--------|------|------------|---------------|------------|
-| 训练 (S1-S27) | 208 | 0.667 | 0.200 | 0.351 |
-| 测试 (S28-S34) | 56 | 1.000 | 0.190 | 0.304 |
+| 训练 (S1–S17) | 134 | 0.588 | 0.186 | 0.299 |
+| 测试 (S18–S34) | 130 | 0.789 | 0.210 | 0.385 |
 
-最优参数: $\alpha$=0.20, $\beta$=0.20, $p$=2 | 测试集 FII = 0.211
+最优参数: $\alpha=0.20$, $\beta=0.20$, $p=2$ | 测试集 FII = 0.161
 
 **代码**: [`src/model_task4.py`](src/model_task4.py) | **结果**: [`results/task4/`](results/task4/) | **图表**: [`figures/task4/`](figures/task4/)
 
@@ -225,9 +232,16 @@ python src/model_task4.py
 ├── paper/                                 # 论文 LaTeX 源码
 │   ├── mcmthesis.tex                      #   主文件
 │   ├── mcmthesis.cls                      #   模板类
+│   ├── model1_task1_section_revised_en_concise_no_parentheses_fig2_in_model_overview.tex
+│   ├── model1_keyeqs_notation_compact_v3_no_parentheses.tex
 │   ├── section5_all.tex                   #   Section 5: Task 2 反事实分析
+│   ├── task4.tex                          #   Section 6: Task 3 混合效应
 │   ├── section7_all.tex                   #   Section 7: Task 4 MARS 规则
-│   ├── section_4_3_task4_impact_*.tex     #   Section 6: Task 3 混合效应
+│   ├── section_sensitivity.tex            #   敏感性分析
+│   ├── section_9_model_evaluation.tex     #   模型评估
+│   ├── references.tex                     #   参考文献
+│   ├── appendix_task4_fixed_effects_full_v2.tex  # 附录
+│   ├── AI_report.tex                      #   AI 使用报告
 │   ├── workflow_flowchart*.pdf/png        #   整体工作流程图
 │   ├── model_flowchart*.pdf/png           #   Task 1 模型流程图
 │   ├── figs_sec5_candidates/              #   Task 2 候选 TikZ 图

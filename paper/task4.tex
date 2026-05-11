@@ -4,13 +4,21 @@
 \subsection{Data unit \& outcomes}
 To study how pros and celebrity traits affect performance, we form a week level pair panel indexed by season $s$, week $t$, celebrity $c$, and professional dancer $p$. The cleaned dataset provides the active pairs and their weekly judges total. To incorporate fan support, we merge the fan vote share estimates from Model I into this panel using season, week, and the celebrity identifier.
 
-We model two outcomes. For judges, we use the judges total standardized within each season and week, denoted judge z. For fans, we use the Model I point estimate from Model B and convert it to a relative vote share by multiplying by the number of active contestants in the same week, then take the logarithm to form fan rel. This makes weeks comparable as the field shrinks, and we standardize fan rel to unit variance for coefficient comparison.
+We model two outcomes. For judges, we use the judges total standardized within each season, denoted judge $z$. For fans, we use the Model B point estimate $p_{i,s,t}$ as an inferred fan share signal.
+Because $p_{i,s,t}$ is scale free and the number of active contestants varies by week, we construct a fan support index
+\begin{equation}
+\mathrm{fan\ rel}_{i,s,t}=\log p_{i,s,t}+\log n_{s,t}    
+\end{equation}
+where $n_{s,t}$ is the number of active contestants in week $s,t$.
+This index adjusts for week size, so it approximates relative popularity on a comparable scale; it should be interpreted as relative support rather than an absolute vote count.
+We then standardize $\mathrm{fan\ rel}$ to unit variance for coefficient comparison.
+
 
 
 
 
 \subsection{Model specification}
-We use a compact mixed-effects model.
+We use a compact mixed-effects model \cite{lairdware1982}.
 Let $y_{it}$ denote the outcome for week $t$ and pair $i$ in season $s$.
 The pair is a celebrity and a professional dancer.
 The judges outcome is
@@ -23,7 +31,11 @@ and the fans outcome is
  y^{F} = \beta_{0}^{F} + \mathbf{x}^{\top}\boldsymbol{\beta}^{F} + \alpha_{s} + u_{p} + u_{c} + \varepsilon.
  \label{eq:fan_mixed}
 \end{equation}
-The variables and parameters used in Equations 4 and 5 are summarized in Table 7.
+The variables and parameters used in Equations 7 and 8 are summarized in Table 8.
+
+The fan shares $p_{i,s,t}$ are inferred quantities rather than direct observations.
+In the mixed effects fit, we use point estimates as inputs and do not model measurement error in $p_{i,s,t}$.
+This choice can understate uncertainty in fixed effect estimates and produces confidence intervals that may be optimistic.
 
 \begin{table}[htbp]
 \centering
@@ -44,19 +56,16 @@ $\boldsymbol{\beta}^J, \boldsymbol{\beta}^F$ & Fixed effect coefficient vectors 
 $\alpha_s$ & Season fixed effect. \\
 $u_p, u_c$ & Pro and celebrity random intercepts with mean zero. \\
 $\varepsilon$ & Week level disturbance term. \\
-$\widehat{p}_{stc}$ & Fan vote share estimate from Model I for celebrity $c$ in week $t$ of season $s$. \\
-$n_{\text{active},st}$ & Number of active contestants in week $t$ of season $s$. \\
-$fan\_rel$ & Log relative fan vote share from $\widehat{p}_{stc}$ and $n_{\text{active},st}$. \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-
 \FloatBarrier
-\subsection{Results aligned with Task 4 questions}
+
+
+\subsection{Mixed effects results and interpretation}
 We first summarize overall model fit to set the scale of effects.
 Table~\ref{tab:task4_fit} reports RMSE and $R^2$ for both outcomes.
-For each outcome, $R^2_{\text{cond}}$ is larger than $R^2_{\text{marg}}$.
+For each outcome, $R^2_{\text{cond}}$ is larger than $R^2_{\text{marg}}$, following the mixed-model interpretation of marginal versus conditional explained variance \cite{nakagawa2013}.
 This means persistent differences across pros and celebrities explain a lot beyond observed covariates.
 
 \begin{table}[H]
@@ -84,7 +93,7 @@ In our results, pro effects are more pronounced for judges than for fans, which 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{Fig_Task4_ProEffects_Combined.pdf}
+\includegraphics[width=1.00\linewidth]{Fig_Task4_ProEffects_Combined.pdf}
 \caption{Professional dancer effects are stronger for judges than for fans}
 \label{fig:Task4_ProEffects_Combined}
 \end{figure}
@@ -101,7 +110,7 @@ For industry background, we encode industry as indicator variables relative to a
 
 For competition context, we include the week covariate and the number of judges to capture systematic changes over the season. We find a negative week effect in both models, consistent with later weeks being harder on average and with fan support becoming more concentrated as the season progresses. In contrast, the num judges effect is smaller and less stable.
 
-Table~\ref{tab:task4_fixed_key} summarizes the key fixed effects with 95\% confidence intervals, and the full table is provided in Appendix A.
+Table~\ref{tab:task4_fixed_key} summarizes the key fixed effects with 95\% confidence intervals, and the full table is provided in Appendix.
 
 \begin{table}[H]
 \centering
@@ -129,74 +138,65 @@ Other & $-0.311$ [-0.591, -0.031] & $0.033$ [-0.218, 0.284] \\
 Comparing coefficients across outcomes shows that some traits move judges and fans in the same direction, while others differ in magnitude or direction, so the two outcomes do not respond in the same way to every characteristic.
 
 \subsubsection{Do impacts differ between judges and fans?}
-We compare judges outcomes and fan outcomes to assess whether the same characteristics act in the same way. Figure~\ref{fig:hexbin_judge_fan} shows a clear positive association, so the two outcomes broadly move together. At the same time, the wide dispersion indicates that similar judges scores can correspond to very different fan support, so responses are not identical.
+We compare judges outcomes and fan outcomes to assess whether the same characteristics act in the same way. Figure~\ref{fig:fig8_hexbin} suggests a positive trend between judge signal and relative fan share, which we quantify in Table \ref{tab:fig8_corr}.
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{subfigure}[c]{0.34\linewidth}
+\centering
+\vspace{-0.6em}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{HeaderGreen}
+Metric & Est & CI lo & CI hi \\
+\midrule
+Pearson $r$ & \textbf{0.167} & 0.131 & 0.202 \\
+Spearman $\rho$ & \textbf{0.262} & 0.223 & 0.297 \\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.35em}
+\footnotesize
+\textit{Note:} Bootstrap uses 2000 resamples with seed 0 and $n=2249$.
+
+\caption{Correlation summary}
+\label{tab:fig8_corr}
+\end{subfigure}
+\hfill
+\begin{subfigure}[c]{0.64\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{Fig20_hexbin_judge_fan_v1.pdf}
+\caption{Hexbin density plot}
+\label{fig:fig8_hexbin}
+\end{subfigure}
+
+\caption{Judge signal versus relative fan share}
+\label{fig:fig8}
+\end{figure}
+\FloatBarrier
+
+
+
 
 Table~\ref{tab:task4_fixed_key} supports this pattern. Some traits align across outcomes, such as age being negative for both, while others differ in magnitude or direction. Pro random effects are also more pronounced for judges than for fans, reinforcing that the two mechanisms respond differently to certain factors.
 
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/Fig20_hexbin_judge_fan_v1.pdf}{%
-  \includegraphics[width=0.70\linewidth]{figures/Fig20_hexbin_judge_fan_v1.pdf}%
-}{%
-  \IfFileExists{Fig20_hexbin_judge_fan_v1.pdf}{%
-    \includegraphics[width=0.70\linewidth]{Fig20_hexbin_judge_fan_v1.pdf}%
-  }{%
-    \fbox{\parbox{0.90\linewidth}{\centering Missing file: Fig20\_hexbin\_judge\_fan\_v1.pdf}}%
-  }%
-}
-\caption{Hexbin density plot of judges' standardized scores versus fan relative vote share.}
-\label{fig:hexbin_judge_fan}
-\end{figure}
 
 \ifdefined\FloatBarrier\FloatBarrier\fi
 
 
 
 \subsection{Robustness checks}
-We run two robustness variants to test whether our conclusions depend on outcome construction.
-First, we re-estimate the fan outcome using an alternative vote share estimate.
-Second, we standardize judges scores within each season rather than within each week.
-Across these variants, the main qualitative conclusions about age and key industry effects remain stable.
-
-\subsection{Season-blocked validation}
-To probe cross-season generalization, we perform season-blocked validation and report RMSE and elimination consistency by season.
-See Fig.~\ref{fig:season_rmse} and Fig.~\ref{fig:season_elim}.
-Performance varies across seasons, which indicates that model relationships are not fully stable over time.
-We interpret the mixed-effects models primarily as explanatory.
-They show what factors matter and how, rather than serving as pure prediction across unseen seasons.
-
-
-\begin{figure}[H]
+We run two robustness variants to test whether our conclusions depend on outcome construction. First, we re-estimate the fan outcome using an alternative vote-share estimate. Second, we standardize judges’ scores within each week rather than within each season. Figure~\ref{fig:Fig_Robust_KeyEffects_AbsDiff} reports the absolute coefficient differences between the baseline and robustness runs for age and key industry groups. The changes are uniformly small, indicating that the qualitative conclusions about age and key industry effects remain stable. This strategy is consistent with standard robustness and validation practice in statistical learning \cite{hastie2009,gelman2013}.
+\begin{figure}[htbp]
 \centering
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\IfFileExists{Fig1_season_cv_rmse_v3.pdf}{%
-  \includegraphics[width=\linewidth]{Fig1_season_cv_rmse_v3.pdf}%
-}{%
-  \input{Fig1_season_cv_rmse_v3.tikz}%
-}
-\caption{Season-blocked validation by season. RMSE.}
-\label{fig:season_rmse}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\IfFileExists{Fig2_season_cv_elim_v3.pdf}{%
-  \includegraphics[width=\linewidth]{Fig2_season_cv_elim_v3.pdf}%
-}{%
-  \input{Fig2_season_cv_elim_v3.tikz}%
-}
-\caption{Season-blocked validation by season. Elimination consistency.}
-\label{fig:season_elim}
-\end{minipage}
+\includegraphics[width=\linewidth]{Fig_Robust_KeyEffects_AbsDiff.pdf}
+\caption{Key-coefficient absolute differences under robustness checks}
+\label{fig:Fig_Robust_KeyEffects_AbsDiff}
 \end{figure}
-
-
-\subsection{Limitations}
-Fan votes are estimates and thus subject to measurement error.
-Unobserved factors such as social media activity, storyline effects, and weekly theme difficulty are not included and may confound estimates.
-Pro assignment is not random, so pro effects should be interpreted as adjusted associations rather than causal impacts.
-
-\subsection{Takeaways for the competition outcome}
-Both measurable celebrity characteristics and persistent identity effects matter.
-Across outcomes, age and season progression are consistent signals, while some industry categories align judges and fans and others diverge.
-Pros matter more strongly for judges than for fans, so we model judges scores and fan votes separately when evaluating competition performance.
+\FloatBarrier
