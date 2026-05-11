@@ -3,6 +3,10 @@ __pycache__/, .venv/, .ipynb_checkpoints/
 *.log, *.aux, *.synctex.gz
 *.png
 !F_Award_2627351.png
+!paper/workflow_flowchart.png
+!paper/model_flowchart_transparent.png
+!paper/sec5_preview_sheet.png
+!paper/sec7_preview_sheet.png
 *.jpg
 *.jpeg
 *.gif

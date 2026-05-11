@@ -1,45 +1,205 @@
-# 2026 MCM/ICM Problem C - DWTS Judges vs Fans
-
 <p align="center">
   <img src="F_Award_2627351.png" width="680" alt="2026 MCM Finalist Certificate"/>
 </p>
 
-> **Finalist (F) Award** | Team 2627351 | Hunan University
->
-> 论文全文: [`2627351_submitted_paper.pdf`](2627351_submitted_paper.pdf)
+<p align="center">
+  <img src="https://img.shields.io/badge/MCM/ICM-2026-blue?style=flat-square" alt="MCM/ICM 2026"/>
+  <img src="https://img.shields.io/badge/Problem-C-orange?style=flat-square" alt="Problem C"/>
+  <img src="https://img.shields.io/badge/Award-Finalist_(F)-brightgreen?style=flat-square" alt="Finalist"/>
+  <img src="https://img.shields.io/badge/Team-2627351-purple?style=flat-square" alt="Team 2627351"/>
+  <img src="https://img.shields.io/badge/School-Hunan_University-red?style=flat-square" alt="Hunan University"/>
+</p>
+
+<h1 align="center">Behind the Ballroom Scores:<br/>Reconstructing Fan Voting and Designing Fairer Rules for DWTS</h1>
+
+<p align="center"><b>2026 MCM/ICM Problem C | Finalist (F) Award | Team 2627351 | 湖南大学</b></p>
+
+<p align="center">
+  论文全文: <a href="2627351_submitted_paper.pdf"><code>2627351_submitted_paper.pdf</code></a>
+</p>
 
 ---
 
-## 四个 Task 概览
+## 摘要
 
-| Task | 论文章节 | 核心问题 | 代码 |
-|------|---------|----------|------|
-| **Task 1** | Section 4 (Model I) | 估计每周隐含 fan vote share，量化不确定性 | `src/model_task1.py` |
-| **Task 2** | Section 5 (Counterfactual) | 反事实模拟 Rank vs Percentage 规则，比较淘汰差异 | `src/model_task2.py` |
-| **Task 3** | Section 6 (Mixed-Effects) | 分离职业舞者与名人特征对评分/投票的影响 | `src/model_task3.py` |
-| **Task 4** | Section 7 (MARS Rule) | 设计 MARS-Soft+Disagreement 新规则 | `src/model_task4.py` |
+*Dancing with the Stars* (DWTS) 是美国经典综艺节目，由评委评分与观众投票共同决定每周淘汰和赛季冠军。然而，观众投票总数从未公开，这使得公众难以理解或验证淘汰结果的合理性。
 
-## 方法框架
+本文围绕四个核心任务展开研究:
 
-- **Model A (Feasible-Set)** + **Model B (Plackett-Luce)**: Task 1 的 fan vote 推断
-- **Counterfactual Simulator**: Task 2 的 Rank/Percentage/Bottom2 逐周重放
-- **Mixed-Effects Model**: Task 3 的 judge/fan 双结局建模
-- **MARS-Soft+Disagreement**: Task 4 提出的新淘汰规则
+- **Task 1**: 提出 Feasible-Set (Model A) + Plackett-Luce 似然 (Model B) 双模型框架，从淘汰结果逆推每周隐含的观众投票份额，并量化估计不确定性。Model A 可行率 96.6%，可行周代表解与实际淘汰一致率 98.8%。
+- **Task 2**: 构建逐周反事实模拟器，在相同输入下比较 Rank、Percentage、Bottom2 三种规则的淘汰差异。发现 Percentage 规则的 fan alignment ($\rho$=0.778) 显著高于 Rank ($\rho$=0.699)，18.94% 的周产生不同淘汰，并通过「方差吞噬」机制解释了 Percentage 规则的 fan amplification 现象。
+- **Task 3**: 建立混合效应模型分离职业舞者与名人特征对评委评分和观众投票的影响。发现职业舞者效应对评委评分的影响显著强于对观众投票的影响（$R^2_{\text{cond}}$ 分别为 0.6035 和 0.3202），年龄和行业类别在两个结果上呈现不同模式。
+- **Task 4**: 设计 MARS-Soft+Disagreement 新淘汰规则，在保留观众影响力的同时对评委高分但观众低排名的选手进行定向保护。最优参数 $\alpha$=0.20, $\beta$=0.20, $p$=2，测试集 RescueRate 1.000，ChangeRate 0.304。
 
-## 关键结果
+**关键词**: 观众投票推断、反事实分析、混合效应模型、评分规则设计、DWTS
 
-- **Task 1**: Model A 可行率 96.6%，可行周代表解与实际淘汰一致率 98.8%
-- **Task 2**: Percentage vs Rank 在 18.94% 的周产生不同淘汰；Percentage 的 fan alignment (rho=0.778) 高于 Rank (0.699)
-- **Task 3**: Mixed-Effects RMSE(judges) 0.6075, RMSE(fans) 0.5740; conditional R^2 >> marginal R^2
-- **Task 4**: MARS 最佳参数 alpha=0.20, beta=0.20, p=2; 测试集 RescueRate 1.000, ChangeRate 0.304
+---
+
+## 整体工作流程
+
+<p align="center">
+  <img src="paper/workflow_flowchart.png" width="520" alt="Overall Workflow"/>
+</p>
+
+> 数据清洗 → Model I (观众投票推断) → Model II (反事实规则比较) + Model III (混合效应分析) → Model IV (新规则设计)
+
+---
+
+## 核心模型
+
+### Model I: 观众投票推断 (Task 1)
+
+> **目标**: 从淘汰约束和评委评分逆推每周隐含的观众投票份额
+
+<p align="center">
+  <img src="paper/model_flowchart_transparent.png" width="580" alt="Task 1 Model Flowchart"/>
+</p>
+
+**双模型框架**:
+- **Model A (Feasible-Set)**: 将淘汰事实转化为观众投票份额的线性不等式约束，在单纯形上求解可行区间
+- **Model B (Plackett-Luce)**: 使用排序似然函数 + 时间平滑惩罚，最大似然估计每周投票份额点估计
+
+**核心公式**:
+
+$$S_i = w \cdot \sigma_i + (1-w) \cdot p_i$$
+
+其中 $\sigma_i$ 为评委信号（softmax 标准化），$p_i$ 为观众投票份额，$w$ 为权重参数。
+
+| 指标 | 数值 |
+|------|------|
+| Model A 可行率 | 96.6% (255/264 周) |
+| Model A 代表解一致率 | 98.8% (252/255 周) |
+| Model B 一致率 | 97.7% (258/264 周) |
+| 平均区间宽度 | 0.1272 |
+| Model B 熵均值 | 1.9617 |
+
+**代码**: [`src/model_task1.py`](src/model_task1.py) | **结果**: [`results/task1/`](results/task1/) | **图表**: [`figures/task1/`](figures/task1/)
+
+---
+
+### Model II: 反事实规则比较 (Task 2)
+
+> **目标**: 逐周模拟三种淘汰规则，量化规则间的系统性差异和 fan amplification
+
+<p align="center">
+  <img src="paper/sec5_preview_sheet.png" width="700" alt="Task 2 Candidate Figures"/>
+</p>
+
+**三种规则**:
+
+| 规则 | 组合分数 | 淘汰决策 |
+|------|---------|----------|
+| **Rank** | $S^A_i = r_J(i) + r_F(i)$ | 最小 $S^A_i$ |
+| **Percentage (50-50)** | $S^B_i = \frac{1}{2}\frac{J_i}{\sum J_k} + \frac{1}{2}F_i$ | 最小 $S^B_i$ |
+| **Judges' Save (Bottom2)** | 先按 $S^B_i$ 选底部2人 | 评委选择保留 |
+
+**关键发现**:
+- Percentage 平均 fan alignment $\rho$=0.778，Rank 为 0.699
+- 264 周中 50 周 (18.94%) 两种规则产生不同淘汰
+- 所有冲突周中，Percentage 均保留了 fan share 更高的选手（100% 方向性）
+- **方差吞噬 (Variance Engulfing)**: 评委分数相对集中时，fan share 差异主导 Percentage 规则的淘汰决策
+
+**政策建议**: (1) 回归 Rank 聚合以减少结构性 fan amplification；(2) 扩大评委干预范围（如 Bottom3）
+
+**代码**: [`src/model_task2.py`](src/model_task2.py) | **结果**: [`results/task2/`](results/task2/) | **图表**: [`figures/task2/`](figures/task2/)
+
+---
+
+### Model III: 混合效应模型 (Task 3)
+
+> **目标**: 分离职业舞者与名人特征对评委评分和观众投票的差异化影响
+
+**模型结构**:
+
+$$y^J = \beta_0^J + \mathbf{x}^\top \boldsymbol{\beta}^J + \alpha_s + u_p + u_c + \varepsilon$$
+
+$$y^F = \beta_0^F + \mathbf{x}^\top \boldsymbol{\beta}^F + \alpha_s + u_p + u_c + \varepsilon$$
+
+其中 $u_p$ 为职业舞者随机截距，$u_c$ 为名人随机截距，$\alpha_s$ 为赛季固定效应。
+
+| 指标 | Judges | Fans |
+|------|--------|------|
+| RMSE | 0.6075 | 0.5740 |
+| $R^2_{\text{marg}}$ | 0.2376 | 0.1324 |
+| $R^2_{\text{cond}}$ | 0.6035 | 0.3202 |
+
+**关键发现**:
+- $R^2_{\text{cond}} \gg R^2_{\text{marg}}$: 职业舞者和名人的持续差异远超可观测协变量的解释力
+- 职业舞者效应对评委评分的影响强于对观众投票的影响
+- 年龄对两个结果均为负效应；部分行业类别（如 Model）在两个结果上一致为负，而另一些（如 Athlete）仅对评委为负
+
+| 变量 | Judges: $\hat\beta$ [95% CI] | Fans: $\hat\beta$ [95% CI] |
+|------|------|------|
+| Age (z) | -0.475 [-0.547, -0.402] | -0.254 [-0.318, -0.190] |
+| Week | -0.081 [-0.093, -0.068] | -0.122 [-0.139, -0.105] |
+| Industry: Model | -0.543 [-0.927, -0.159] | -0.703 [-1.059, -0.346] |
+| Industry: Athlete | -0.264 [-0.466, -0.061] | 0.008 [-0.170, 0.186] |
+
+**代码**: [`src/model_task3.py`](src/model_task3.py) | **结果**: [`results/task3/`](results/task3/) | **图表**: [`figures/task3/`](figures/task3/)
+
+---
+
+### Model IV: MARS-Soft+Disagreement 新规则 (Task 4)
+
+> **目标**: 设计兼顾公平性与观众影响力的新淘汰规则
+
+<p align="center">
+  <img src="paper/sec7_preview_sheet.png" width="700" alt="Task 4 Candidate Figures"/>
+</p>
+
+**规则定义**:
+
+基础分 $S^0_i = R_J(i) + R_F(i)$，加入定向保护项:
+
+$$q_i = \frac{R_J(i)-1}{n-1}, \quad g_i = \left(1 - \frac{q_i}{\alpha}\right)_+^p, \quad d_i = \frac{\max(0, R_F(i)-R_J(i))}{n-1}$$
+
+$$S_i = S^0_i - \lambda_t \cdot g_i \cdot d_i, \quad \lambda_t = \beta n$$
+
+当选手不在评委前 $\alpha$ 分位或评委与观众排名一致时，保护项为零，规则退化为 Rank 基线。
+
+**评估指标**:
+- **RescueRate**: 基线淘汰中评委前3但被 MARS 保留的比例
+- **Balance gap $\Delta\rho$**: 评委/观众 Spearman 相关差的绝对值
+- **FII**: Fan Impact Index，fan share 扰动导致淘汰变化的概率
+- **ChangeRate**: MARS 改变基线淘汰的周比例
+
+| 数据集 | 周数 | RescueRate | $\Delta\rho$ | ChangeRate |
+|--------|------|------------|---------------|------------|
+| 训练 (S1-S27) | 208 | 0.667 | 0.200 | 0.351 |
+| 测试 (S28-S34) | 56 | 1.000 | 0.190 | 0.304 |
+
+最优参数: $\alpha$=0.20, $\beta$=0.20, $p$=2 | 测试集 FII = 0.211
+
+**代码**: [`src/model_task4.py`](src/model_task4.py) | **结果**: [`results/task4/`](results/task4/) | **图表**: [`figures/task4/`](figures/task4/)
+
+---
+
+## 任务依赖关系
+
+```
+Task 1 (观众投票估计 → fan_vote_estimates.csv)
+  ├── Task 2 (反事实规则比较，使用估计的 fan share)
+  ├── Task 3 (混合效应分析，使用 fan share + 清洗数据)
+  └── Task 4 (MARS 新规则，使用估计的 fan share)
+```
+
+---
 
 ## 复现方式
 
+### 环境配置
+
 ```bash
-# Task 1: Fan vote 推断 (Model A + B)
+pip install numpy scipy pandas statsmodels matplotlib seaborn
+```
+
+### 运行代码
+
+```bash
+# Task 1: 观众投票推断 (Model A + B)
 python src/model_task1.py
 
-# Task 2: 反事实规则比较 (依赖 Task 1 输出的 fan_vote_estimates.csv)
+# Task 2: 反事实规则比较 (依赖 Task 1 输出)
 python src/model_task2.py
 
 # Task 3: 混合效应分析
@@ -49,88 +209,90 @@ python src/model_task3.py
 python src/model_task4.py
 ```
 
+> 随机种子: `SEED = 42`，确保结果完全可复现
+
+---
+
 ## 目录结构
 
 ```
 .
-├── F_Award_2627351.pdf/png             # F 奖证书
-├── 2627351_submitted_paper.pdf         # 提交的完整论文 (34 页)
+├── README.md                              # 本文件
+├── .gitignore
+├── F_Award_2627351.pdf/png                # F 奖获奖证书
+├── 2627351_submitted_paper.pdf            # 提交的完整论文 (34 页)
 │
-├── paper/                              # 论文 LaTeX 源码
-│   ├── mcmthesis.tex                   #   主文件 (含所有 section include)
-│   ├── mcmthesis.cls                   #   模板类
-│   ├── section5_all.tex                #   Section 5: Task 2 反事实分析
-│   ├── section7_all.tex                #   Section 7: Task 4 MARS 规则
-│   ├── section_4_3_task4_impact_violin_v4_1.tex  # Section 6: Task 3 混合效应
-│   ├── AI_report.tex                   #   AI 使用报告
-│   ├── figs_sec5_candidates/           #   Task 2 候选 TikZ 图
-│   ├── figs_sec7_candidates/           #   Task 4 候选 PDF 图
-│   ├── model_flowchart.pdf             #   模型流程图
-│   └── ...                             #   其他章节 tex、tikz、图
+├── paper/                                 # 论文 LaTeX 源码
+│   ├── mcmthesis.tex                      #   主文件
+│   ├── mcmthesis.cls                      #   模板类
+│   ├── section5_all.tex                   #   Section 5: Task 2 反事实分析
+│   ├── section7_all.tex                   #   Section 7: Task 4 MARS 规则
+│   ├── section_4_3_task4_impact_*.tex     #   Section 6: Task 3 混合效应
+│   ├── workflow_flowchart*.pdf/png        #   整体工作流程图
+│   ├── model_flowchart*.pdf/png           #   Task 1 模型流程图
+│   ├── figs_sec5_candidates/              #   Task 2 候选 TikZ 图
+│   ├── figs_sec7_candidates/              #   Task 4 候选 PDF 图
+│   └── ...                                #   其他章节 tex、附录
 │
-├── problems/                           # 赛题文件
-│   ├── 2026_MCM_Problem_C.pdf          #   C 题题目
-│   ├── 2026_MCM_Problem_C_Data.csv     #   C 题原始数据
-│   └── ...                             #   其他题目与提交指南
+├── problems/                              # 赛题文件
+│   ├── 2026_MCM_Problem_C.pdf             #   C 题题目
+│   ├── 2026_MCM_Problem_C_Data.csv        #   C 题原始数据
+│   └── ...                                #   其他题目与提交指南
 │
-├── data/                               # 数据
-│   ├── raw/                            #   原始数据
+├── data/                                  # 数据
+│   ├── raw/                               #   原始数据
 │   │   └── 2026_MCM_Problem_C_Data.csv
-│   ├── cleaned/                        #   清洗后数据
+│   ├── cleaned/                           #   清洗后数据
 │   │   ├── cleaned_data.csv
 │   │   └── cleaned_long_weekly.csv
-│   ├── figures/                        #   数据探索图 (EDA)
-│   ├── clean_data.py                   #   数据清洗脚本
-│   ├── audit_cleaned_data.py           #   数据审计脚本
-│   ├── cleaning_log.md                 #   清洗过程日志
-│   └── data_audit_report.md            #   数据审计报告
+│   ├── figures/                           #   数据探索图 (EDA)
+│   ├── clean_data.py                      #   数据清洗脚本
+│   ├── audit_cleaned_data.py              #   数据审计脚本
+│   ├── cleaning_log.md                    #   清洗过程日志
+│   └── data_audit_report.md               #   数据审计报告
 │
-├── src/                                # 全部代码
-│   ├── model_task1.py                  #   Task 1: Fan vote 推断 (Model A + B)
-│   ├── model_task2.py                  #   Task 2: 反事实规则比较
-│   ├── model_task3.py                  #   Task 3: 混合效应分析
-│   ├── model_task4.py                  #   Task 4: MARS 新规则设计
-│   ├── make_task2_figs.m               #   Task 2 MATLAB 绘图
-│   ├── make_task4_figs.m               #   Task 4 MATLAB 绘图
-│   ├── make_paper_figs.m               #   论文图生成
-│   └── ...                             #   其他辅助脚本
+├── src/                                   # 全部代码
+│   ├── model_task1.py                     #   Task 1: Fan vote 推断 (Model A + B)
+│   ├── model_task2.py                     #   Task 2: 反事实规则比较
+│   ├── model_task3.py                     #   Task 3: 混合效应分析
+│   ├── model_task4.py                     #   Task 4: MARS 新规则设计
+│   ├── make_task2_figs.m                  #   Task 2 MATLAB 绘图
+│   ├── make_task4_figs.m                  #   Task 4 MATLAB 绘图
+│   ├── make_paper_figs.m                  #   论文图生成
+│   └── ...                                #   其他辅助绘图脚本
 │
-├── results/                            # 运行结果 (CSV/JSON)
-│   ├── task1/                          #   Task 1: fan vote 估计、敏感性分析
-│   ├── task2/                          #   Task 2: 反事实结果、bias 分析
-│   ├── task3/                          #   Task 3: 混合效应系数、交叉验证
-│   └── task4/                          #   Task 4: MARS 参数搜索、周级结果
+├── results/                               # 运行结果 (CSV/JSON)
+│   ├── task1/                             #   Task 1: fan vote 估计、敏感性分析
+│   ├── task2/                             #   Task 2: 反事实结果、bias 分析
+│   ├── task3/                             #   Task 3: 混合效应系数、交叉验证
+│   └── task4/                             #   Task 4: MARS 参数搜索、周级结果
 │
-└── figures/                            # 图表
-    ├── task1/                          #   Task 1 图表
-    ├── task2/                          #   Task 2 图表 (PDF + PNG + TikZ)
-    ├── task3/                          #   Task 3 图表
-    ├── task4/                          #   Task 4 图表
-    ├── paper/                          #   论文版数据探索图
-    ├── presentation/                   #   展示版数据探索图
-    └── *.pdf, *.tikz                   #   论文最终版用图 & TikZ 源码
+└── figures/                               # 图表
+    ├── task1/                             #   Task 1 图表
+    ├── task2/                             #   Task 2 图表 (PDF + PNG + TikZ)
+    ├── task3/                             #   Task 3 图表
+    ├── task4/                             #   Task 4 图表
+    ├── paper/                             #   论文版数据探索图
+    ├── presentation/                      #   展示版数据探索图
+    └── *.pdf, *.tikz                      #   论文最终版用图 & TikZ 源码
 ```
+
+---
 
 ## 论文章节与代码/数据对照
 
-| 论文章节 | 代码 | 结果 | 图表 |
-|---|---|---|---|
-| Sec 4: Model I (Task 1) | `src/model_task1.py` | `results/task1/` | `figures/task1/` |
-| Sec 5: Counterfactual (Task 2) | `src/model_task2.py` | `results/task2/` | `figures/task2/` |
-| Sec 6: Mixed-Effects (Task 3) | `src/model_task3.py` | `results/task3/` | `figures/task3/` |
-| Sec 7: MARS Rule (Task 4) | `src/model_task4.py` | `results/task4/` | `figures/task4/` |
+| 论文章节 | 对应任务 | 代码 | 结果 | 图表 |
+|---|---|---|---|---|
+| Section 4: Model I | Task 1 - 观众投票推断 | [`src/model_task1.py`](src/model_task1.py) | [`results/task1/`](results/task1/) | [`figures/task1/`](figures/task1/) |
+| Section 5: Counterfactual | Task 2 - 反事实规则比较 | [`src/model_task2.py`](src/model_task2.py) | [`results/task2/`](results/task2/) | [`figures/task2/`](figures/task2/) |
+| Section 6: Mixed-Effects | Task 3 - 混合效应分析 | [`src/model_task3.py`](src/model_task3.py) | [`results/task3/`](results/task3/) | [`figures/task3/`](figures/task3/) |
+| Section 7: MARS Rule | Task 4 - 新规则设计 | [`src/model_task4.py`](src/model_task4.py) | [`results/task4/`](results/task4/) | [`figures/task4/`](figures/task4/) |
 
-## 依赖关系
-
-```
-Task 1 (fan vote estimates)
-  ├── Task 2 (uses fan_vote_estimates.csv)
-  ├── Task 3 (uses fan_vote_estimates.csv + cleaned data)
-  └── Task 4 (uses fan_vote_estimates.csv)
-```
+---
 
 ## 可复现性说明
 
 - 随机种子: `SEED = 42`
-- 数据清洗记录: `data/cleaning_log.md`
-- Task 4 参数网格: `results/task4/task4_param_grid_train.csv`
+- 数据清洗记录: [`data/cleaning_log.md`](data/cleaning_log.md)
+- Task 4 参数网格: [`results/task4/task4_param_grid_train.csv`](results/task4/task4_param_grid_train.csv)
+- 所有代码无额外系统依赖，Python 3.8+ 即可运行
