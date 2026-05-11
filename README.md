@@ -38,7 +38,7 @@
 ## 整体工作流程
 
 <p align="center">
-  <img src="paper/workflow_flowchart.jpg" width="520" alt="Overall Workflow"/>
+  <img src="paper/workflow_flowchart.png" width="520" alt="Overall Workflow"/>
 </p>
 
 > 数据清洗 → Model I (观众投票推断) → Model II (反事实规则比较) + Model III (混合效应分析) → Model IV (新规则设计)
@@ -52,7 +52,7 @@
 > **目标**: 从淘汰约束和评委评分逆推每周隐含的观众投票份额
 
 <p align="center">
-  <img src="paper/model_flowchart.jpg" width="580" alt="Task 1 Model Flowchart"/>
+  <img src="paper/model_flowchart.png" width="580" alt="Task 1 Model Flowchart"/>
 </p>
 
 **双模型框架**:
@@ -89,7 +89,7 @@ $$C_{i,s,t} = W \cdot J_{i,s,t} + (1-W) \cdot p_{i,s,t}$$
 > **目标**: 逐周模拟三种淘汰规则，量化规则间的系统性差异和 fan amplification
 
 <p align="center">
-  <img src="paper/three_rules_pie.jpg" width="700" alt="Three Elimination Rules"/>
+  <img src="paper/three_rules_pie.png" width="700" alt="Three Elimination Rules"/>
 </p>
 
 **三种规则**:
@@ -151,7 +151,7 @@ $$y^F = \beta_0^F + \mathbf{x}^\top \boldsymbol{\beta}^F + \alpha_s + u_p + u_c 
 > **目标**: 设计兼顾公平性与观众影响力的新淘汰规则
 
 <p align="center">
-  <img src="paper/Proposed_Weekly_Voting_Adjustment_Mechanism.jpg" width="700" alt="MARS-Soft+Disagreement Mechanism Overview"/>
+  <img src="paper/Proposed_Weekly_Voting_Adjustment_Mechanism.png" width="700" alt="MARS-Soft+Disagreement Mechanism Overview"/>
 </p>
 
 **规则定义**:

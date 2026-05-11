@@ -4,7 +4,9 @@ __pycache__/, .venv/, .ipynb_checkpoints/
 *.png
 !F_Award_2627351.png
 !paper/workflow_flowchart.png
-!paper/model_flowchart_transparent.png
+!paper/model_flowchart.png
+!paper/three_rules_pie.png
+!paper/Proposed_Weekly_Voting_Adjustment_Mechanism.png
 !paper/sec5_preview_sheet.png
 !paper/sec7_preview_sheet.png
 *.jpg
