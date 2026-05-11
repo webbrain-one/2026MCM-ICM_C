@@ -20,6 +20,25 @@
 
 ---
 
+## 目录
+
+- [摘要](#摘要)
+- [整体工作流程](#整体工作流程)
+- [核心模型](#核心模型)
+  - [Model I: 观众投票推断 (Task 1)](#model-i-观众投票推断-task-1)
+  - [Model II: 反事实规则比较 (Task 2)](#model-ii-反事实规则比较-task-2)
+  - [Model III: 混合效应模型 (Task 3)](#model-iii-混合效应模型-task-3)
+  - [Model IV: MARS-Soft+Disagreement 新规则 (Task 4)](#model-iv-mars-soft-disagreement-新规则-task-4)
+- [任务依赖关系](#任务依赖关系)
+- [复现方式](#复现方式)
+- [目录结构](#目录结构)
+- [论文章节与代码/数据对照](#论文章节与代码数据对照)
+- [可复现性说明](#可复现性说明)
+- [后日谈](#后日谈)
+- [License](#license)
+
+---
+
 ## 摘要
 
 *Dancing with the Stars* (DWTS) 是美国经典综艺节目，由评委评分与观众投票共同决定每周淘汰和赛季冠军。然而，观众投票总数从未公开，这使得公众难以理解或验证淘汰结果的合理性。

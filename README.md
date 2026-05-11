@@ -21,6 +21,25 @@
 
 ---
 
+## Table of Contents
+
+- [Abstract](#abstract)
+- [Overall Workflow](#overall-workflow)
+- [Core Models](#core-models)
+  - [Model I: Fan Vote Inference (Task 1)](#model-i-fan-vote-inference-via-feasible-set-and-likelihood-models-task-1)
+  - [Model II: Counterfactual Analysis (Task 2)](#model-ii-voting-mechanism-audit-via-counterfactual-analysis-task-2)
+  - [Model III: Mixed-Effects Model (Task 3)](#model-iii-impact-of-pros-and-celebrity-characteristics-mixed-effects-model-task-3)
+  - [Model IV: MARS Rule (Task 4)](#model-iv-proposed-weekly-voting-rule-mars-soft-disagreement-task-4)
+- [Task Dependencies](#task-dependencies)
+- [Reproduction](#reproduction)
+- [Repository Structure](#repository-structure)
+- [Paper-to-Code Mapping](#paper-to-code-mapping)
+- [Reproducibility Notes](#reproducibility-notes)
+- [后日谈](#后日谈)
+- [License](#license)
+
+---
+
 ## Abstract
 
 In the digital entertainment era, televised dance competitions blend professional judging with audience participation, yet the audience vote totals are usually hidden from viewers and contestants. This lack of transparency makes it difficult to understand whether weekly eliminations reflect dance quality, popularity, or both. To address this issue, we analyzed season-level and week-level competition data and built a modeling framework that infers unseen fan support and evaluates how different voting rules shape outcomes.
