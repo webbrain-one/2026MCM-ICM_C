@@ -1,0 +1,53 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.52000,0.78000,0.68000}%
+\definecolor{mycolor2}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.564in,
+height=3.2in,
+at={(0in,0in)},
+scale only axis,
+bar shift auto,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=-0.2,
+xmax=4.2,
+xtick={1,2,3},
+xticklabels={{Rank},{Percent},{Judge Save}},
+tick align=outside,
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=0.12,
+ylabel={Elimination Rate},
+axis background/.style={fill=white},
+title style={font=\color{mycolor2}},
+title={Overall Elimination Rates},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot[ybar, bar width=0.8, fill=mycolor1, area legend] table[row sep=crcr] {%
+1	0.117385504668742\\
+2	0.117385504668742\\
+3	0.117385504668742\\
+};
+\addplot[forget plot, color=black] table[row sep=crcr] {%
+-0.2	0\\
+4.2	0\\
+};
+\end{axis}
+\end{tikzpicture}%

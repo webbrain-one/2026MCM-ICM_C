@@ -1,0 +1,85 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.10000,0.45000,0.18000}%
+\definecolor{mycolor2}{rgb}{0.52000,0.78000,0.68000}%
+\definecolor{mycolor3}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=6.2in,
+height=2.923in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=0,
+xmax=35,
+tick align=outside,
+xlabel={Season},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=-0.2,
+ymax=0.5,
+ylabel={Corr Diff (Percent - Rank)},
+axis background/.style={fill=white},
+title style={font=\color{mycolor3}},
+title={Fan Bias Gap by Season},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot [color=mycolor1, line width=1.8pt, mark size=2.2pt, mark=*, mark options={solid, fill=mycolor2, mycolor1}, forget plot]
+  table[row sep=crcr]{%
+1	0.440665102922424\\
+2	0.175074353150102\\
+3	0.105159255914742\\
+4	-0.0868599197561082\\
+5	0.193486939538175\\
+6	0.19342377703699\\
+7	0.0440729428443731\\
+8	0.0950708957469786\\
+9	0.0810022580492387\\
+10	0.0281197374641522\\
+11	0.259380822972687\\
+12	0.0970476540994554\\
+13	0.061624782454615\\
+14	0.00771383983894225\\
+15	0.158531337563296\\
+16	0.0479376096180815\\
+17	0.077031369249255\\
+18	0.30632045692942\\
+19	-0.0267069888782743\\
+20	0.0430749399190162\\
+21	0.101176468770191\\
+22	0.000527823739616906\\
+23	0.109314839790059\\
+24	0.103103364703564\\
+25	0.0872555202936525\\
+26	0.155833296105278\\
+27	-0.0416093201251257\\
+28	0.112646153194149\\
+29	0.0466286434747687\\
+30	0.097752988760277\\
+31	-0.149045653846933\\
+32	-0.154771681708063\\
+33	0.233084835979092\\
+34	0.0067942897603146\\
+};
+\addplot [color=white!55!black, dashed, line width=1.0pt, forget plot]
+  table[row sep=crcr]{%
+0	0\\
+35	0\\
+};
+\end{axis}
+\end{tikzpicture}%

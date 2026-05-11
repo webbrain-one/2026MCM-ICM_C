@@ -1,0 +1,156 @@
+% Task4 / Section 7: Proposed weekly voting rule
+\section{Proposed Weekly Voting Rule: MARS-Soft+Disagreement}
+\label{sec:model4}
+
+\subsection{Design goals}
+\textbf{Goal.} We want a weekly rule that keeps the stability of rank aggregation but adds a small,
+targeted correction when judges strongly favor a contestant who is under-supported by fans. The rule
+should be simple, scale-aware, and preserve meaningful fan influence.
+
+\subsection{Rule definition}
+Within each week, let $R_J(i)$ and $R_F(i)$ be the ranks of judges' totals and fan shares, with rank $1$ = best
+(ties averaged). The base score is
+\begin{equation}
+S^{0}_i = R_J(i) + R_F(i),
+\end{equation}
+where larger values indicate worse standing. We then add a gated, soft protection term that
+activates only for judge-elite contestants who are ranked worse by fans:
+\begin{equation}
+q_i = \frac{R_J(i)-1}{n-1},\qquad
+g_i = \left(1 - \frac{q_i}{\alpha}\right)_+^{p},\qquad
+d_i = \frac{\max(0,\, R_F(i)-R_J(i))}{n-1},
+\end{equation}
+\begin{equation}
+S_i = S^{0}_i - \lambda_t\, g_i\, d_i,\qquad \lambda_t=\beta n.
+\end{equation}
+Here $(x)_+=\max(x,0)$. When a contestant is not in the top $\alpha$ fraction by judges or when judges
+and fans agree ($R_F(i)\le R_J(i)$), the bonus vanishes and the rule reduces to the rank-sum baseline.
+The weekly elimination is the contestant(s) with the largest $S_i$ (worst standing). Ties are broken deterministically
+by worse judge rank, then worse fan rank, then lower judge total, then lower fan share.
+
+\subsection{Evaluation protocol}
+We use the same week-by-week counterfactual design as Section~\ref{sec:model2}. For each historical week,
+we keep the observed judges' totals and estimated fan shares, then compare the MARS elimination with the
+baseline Percentage rule.
+
+\subsection{Metrics}
+\begin{itemize}
+    \item \textbf{RescueRate}: fraction of baseline-eliminated contestants who are in judges' top-3 but are not eliminated by MARS.
+    \item \textbf{Balance gap} $\Delta\rho$: average $|\rho_J-\rho_F|$, where $\rho_J$ and $\rho_F$ are Spearman correlations between $S_i$ and the judge/fan ranks, respectively (smaller is better).
+    \item \textbf{FII}: Fan Impact Index, the rate at which small fan-share perturbations change the elimination (higher means more fan influence).
+    \item \textbf{ChangeRate}: fraction of weeks where MARS changes the baseline elimination set.
+\end{itemize}
+
+\subsection{Parameter choice}
+We split seasons into train (S1--S27) and test (S28--S34), then grid-search
+$\alpha\in\{0.20,0.25,0.30\}$, $\beta\in\{0.20,0.30,0.40\}$, $p\in\{1,2\}$.
+The best setting is
+\[
+\alpha=0.20,\qquad \beta=0.20,\qquad p=2.
+\]
+
+\noindent\textbf{Visualization.}
+Fig.~\ref{fig:sec7_tradeoff} shows the rescue--balance trade-off across the grid.
+Fig.~\ref{fig:sec7_param_heatmap} provides a complementary heatmap view of parameter performance.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec7_fig01_tradeoff.pdf}{%
+  \includegraphics[width=0.85\linewidth]{sec7_fig01_tradeoff.pdf}%
+}{%
+  \IfFileExists{figs_sec7_candidates/sec7_fig01_tradeoff.pdf}{%
+    \includegraphics[width=0.85\linewidth]{figs_sec7_candidates/sec7_fig01_tradeoff.pdf}%
+  }{%
+    \fbox{\parbox{0.85\linewidth}{\centering Missing file: sec7\_fig01\_tradeoff.pdf}}%
+  }%
+}
+\caption{Grid-search trade-off: RescueRate vs balance gap $\Delta\rho$ (color = ChangeRate).}
+\label{fig:sec7_tradeoff}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec7_fig02_param_heatmap.pdf}{%
+  \includegraphics[width=0.78\linewidth]{sec7_fig02_param_heatmap.pdf}%
+}{%
+  \IfFileExists{figs_sec7_candidates/sec7_fig02_param_heatmap.pdf}{%
+    \includegraphics[width=0.78\linewidth]{figs_sec7_candidates/sec7_fig02_param_heatmap.pdf}%
+  }{%
+    \fbox{\parbox{0.78\linewidth}{\centering Missing file: sec7\_fig02\_param\_heatmap.pdf}}%
+  }%
+}
+\caption{Parameter heatmap (train): performance across $(\alpha,\beta)$ for fixed $p$.}
+\label{fig:sec7_param_heatmap}
+\end{figure}
+
+\subsection{Results}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Summary performance of MARS-Soft+Disagreement (weekly counterfactuals).}
+\label{tab:task4_summary}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{.75ex}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xcccc}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Split} & \textbf{Weeks} & \textbf{RescueRate} & \textbf{$\Delta\rho$ (mean)} & \textbf{ChangeRate} \\
+\midrule
+Train (S1--S27) & 208 & 0.667 & 0.200 & 0.351 \\
+Test (S28--S34) & 56  & 1.000 & 0.190 & 0.304 \\
+\bottomrule
+\end{tabularx}
+\vspace{0.3em}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note.} On the test split, FII is $0.211$ (Dirichlet perturbation, $B=200$).
+\end{minipage}
+\end{table}
+
+Overall, the rule rescues judge-elite contestants when disagreement is large, keeps judge--fan balance
+stable (balance gap around 0.19--0.20), and does not cause excessive changes (ChangeRate about 0.30).
+
+\noindent\textbf{Visual summaries.}
+Fig.~\ref{fig:sec7_summary_bar} compares train/test metrics in one view, while
+Fig.~\ref{fig:sec7_season_metrics} shows how ChangeRate and RescueRate vary by season.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec7_fig03_summary_bar.pdf}{%
+  \includegraphics[width=0.78\linewidth]{sec7_fig03_summary_bar.pdf}%
+}{%
+  \IfFileExists{figs_sec7_candidates/sec7_fig03_summary_bar.pdf}{%
+    \includegraphics[width=0.78\linewidth]{figs_sec7_candidates/sec7_fig03_summary_bar.pdf}%
+  }{%
+    \fbox{\parbox{0.78\linewidth}{\centering Missing file: sec7\_fig03\_summary\_bar.pdf}}%
+  }%
+}
+\caption{Train vs test summary metrics for MARS-Soft+Disagreement.}
+\label{fig:sec7_summary_bar}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec7_fig04_season_metrics.pdf}{%
+  \includegraphics[width=0.95\linewidth]{sec7_fig04_season_metrics.pdf}%
+}{%
+  \IfFileExists{figs_sec7_candidates/sec7_fig04_season_metrics.pdf}{%
+    \includegraphics[width=0.95\linewidth]{figs_sec7_candidates/sec7_fig04_season_metrics.pdf}%
+  }{%
+    \fbox{\parbox{0.95\linewidth}{\centering Missing file: sec7\_fig04\_season\_metrics.pdf}}%
+  }%
+}
+\caption{Season-level patterns in ChangeRate and RescueRate (train vs test).}
+\label{fig:sec7_season_metrics}
+\end{figure}
+
+\subsection{Recommendation and limitations}
+\paragraph{Recommendation.}
+MARS-Soft+Disagreement is a simple weekly rule that is scale-fair, protects top technical performers only
+when needed, and still preserves fan influence. It is easy to compute and practical to adopt.
+
+\paragraph{Limitations.}
+Week-by-week counterfactuals cannot recreate full-season trajectories without imputing future judges'
+scores. FII depends on the assumed uncertainty model for fan shares, so its absolute value should be
+interpreted comparatively.

@@ -1,0 +1,100 @@
+% Auto-generated candidate figure
+\definecolor{Sec5Blue}{HTML}{2F6DB3}
+\definecolor{Sec5Teal}{HTML}{5FBFA7}
+\definecolor{Sec5Green}{HTML}{2E7D59}
+\definecolor{Sec5Light}{HTML}{CFEAD9}
+\definecolor{Sec5Gray}{HTML}{4D4D4D}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=0.50\linewidth,
+  xlabel={Season},
+  ylabel={Fan alignment $\rho$},
+  ymin=0,
+  ymax=1,
+  legend style={draw=none, at={(0.02,0.98)}, anchor=north west, font=\small},
+
+  axis background/.style={fill=white},
+  grid=major,
+  grid style={line width=.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\small},
+
+]
+\addplot+[color=Sec5Blue, mark=*, mark size=1.6pt, line width=0.8pt] coordinates {
+(1,0.5403)
+(2,0.6961)
+(3,0.6656)
+(4,0.8266)
+(5,0.6828)
+(6,0.6875)
+(7,0.7248)
+(8,0.7125)
+(9,0.6726)
+(10,0.7748)
+(11,0.6094)
+(12,0.7712)
+(13,0.7127)
+(14,0.7701)
+(15,0.6128)
+(16,0.7785)
+(17,0.6872)
+(18,0.5645)
+(19,0.7084)
+(20,0.7503)
+(21,0.6605)
+(22,0.7496)
+(23,0.7266)
+(24,0.6563)
+(25,0.7706)
+(26,0.8241)
+(27,0.5799)
+(28,0.6274)
+(29,0.6655)
+(30,0.6860)
+(31,0.8265)
+(32,0.6732)
+(33,0.6663)
+(34,0.6382)
+};
+\addlegendentry{Rank}
+\addplot+[color=Sec5Teal, mark=square*, mark size=1.6pt, line width=0.8pt] coordinates {
+(1,0.9810)
+(2,0.8712)
+(3,0.7707)
+(4,0.7397)
+(5,0.8763)
+(6,0.8809)
+(7,0.7689)
+(8,0.8075)
+(9,0.7536)
+(10,0.8029)
+(11,0.8688)
+(12,0.8683)
+(13,0.7743)
+(14,0.8056)
+(15,0.7713)
+(16,0.8264)
+(17,0.7642)
+(18,0.8708)
+(19,0.6817)
+(20,0.7934)
+(21,0.7617)
+(22,0.7501)
+(23,0.8359)
+(24,0.7894)
+(25,0.8579)
+(26,0.9799)
+(27,0.5383)
+(28,0.7401)
+(29,0.7121)
+(30,0.7837)
+(31,0.6775)
+(32,0.5185)
+(33,0.8993)
+(34,0.6450)
+};
+\addlegendentry{Percent}
+\end{axis}
+\end{tikzpicture}

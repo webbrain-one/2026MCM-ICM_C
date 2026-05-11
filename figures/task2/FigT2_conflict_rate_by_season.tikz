@@ -1,0 +1,79 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.20000,0.45000,0.70000}%
+\definecolor{mycolor2}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=6.2in,
+height=2.923in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=0,
+xmax=35,
+tick align=outside,
+xlabel={Season},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=0.6,
+ylabel={Conflict Rate},
+axis background/.style={fill=white},
+title style={font=\color{mycolor2}},
+title={Rank vs Percent: Conflict Rate by Season},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot [color=mycolor1, line width=1.8pt, mark size=2.2pt, mark=*, mark options={solid, fill=mycolor1, mycolor1}, forget plot]
+  table[row sep=crcr]{%
+1	0.333333333333336\\
+2	0\\
+3	0.285714285714285\\
+4	0.5\\
+5	0.111111111111114\\
+6	0.125\\
+7	0.125\\
+8	0.333333333333336\\
+9	0\\
+10	0.125\\
+11	0.111111111111114\\
+12	0.25\\
+13	0\\
+14	0.125\\
+15	0.142857142857146\\
+16	0\\
+17	0.222222222222221\\
+18	0.142857142857146\\
+19	0.200000000000003\\
+20	0.5\\
+21	0.142857142857146\\
+22	0.285714285714285\\
+23	0.222222222222221\\
+24	0.125\\
+25	0.125\\
+26	0\\
+27	0.285714285714285\\
+28	0.571428571428569\\
+29	0\\
+30	0.25\\
+31	0.111111111111114\\
+32	0.333333333333336\\
+33	0.166666666666664\\
+34	0.25\\
+};
+\end{axis}
+\end{tikzpicture}%

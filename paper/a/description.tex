@@ -1,0 +1,61 @@
+\subsection{Feasible-Set Vote Share Inference}
+Fan votes are unobserved, but weekly elimination outcomes impose sharp restrictions on the
+latent fan vote shares once a vote-score aggregation rule is specified. Rather than forcing a
+unique reconstruction, we adopt a \emph{set-identified} perspective and first characterize the
+\emph{identified set} of vote shares that are consistent with the observed weekly results. This
+constraint-based approach naturally produces interval estimates and explicit uncertainty
+measures, aligning with the literature on partial and set identification \cite{Manski2003,ChernozhukovLeeRosen2013}.
+
+\subsubsection{Description of the Feasible-Set Model}
+For each week $t$, let $\mathcal{I}_t$ be the set of active contestants and let $p_{i,t}$ denote the
+unknown fan vote \emph{share} of contestant $i \in \mathcal{I}_t$. The shares lie on the probability simplex,
+\begin{equation}
+p_{i,t} \ge 0 \ \ \text{for all } i\in\mathcal{I}_t,
+\qquad \sum_{i\in\mathcal{I}_t} p_{i,t} = 1 .
+\label{eq:simplex}
+\end{equation}
+Let $J_{i,t}$ be the observed judge score signal after within-week normalization. Under a specified
+aggregation rule, we compute a combined score $C_{i,t}$ using judge information and fan shares.
+For example, under the percentage method,
+\begin{equation}
+C_{i,t} = w\,J_{i,t} + (1-w)\,p_{i,t},
+\qquad 0<w<1.
+\label{eq:combine_percent}
+\end{equation}
+Given the observed eliminated contestant $e_t$ in week $t$, the rule implies the inequality restriction
+\begin{equation}
+C_{e_t,t} \le C_{i,t} \ \ \text{for all } i \in \mathcal{I}_t \setminus \{e_t\}.
+\label{eq:elim_ineq}
+\end{equation}
+Equations \eqref{eq:simplex}--\eqref{eq:elim_ineq} define a feasible region, also called the identified set,
+\begin{equation}
+\mathcal{P}_t
+= \Bigl\{ \mathbf{p}_t:\ \mathbf{p}_t \text{ satisfies } \eqref{eq:simplex} \text{ and } \eqref{eq:elim_ineq}
+\text{ under the chosen aggregation rule} \Bigr\}.
+\label{eq:identified_set}
+\end{equation}
+When the constraints are linear in $\mathbf{p}_t$, $\mathcal{P}_t$ is a convex polytope and standard convex
+optimization tools apply \cite{BoydSlides}.
+
+\paragraph{Interval estimates and uncertainty.}
+For each contestant-week, we compute sharp bounds by solving two constrained optimization problems
+\begin{equation}
+L_{i,t} = \min_{\mathbf{p}_t \in \mathcal{P}_t} p_{i,t},
+\qquad
+U_{i,t} = \max_{\mathbf{p}_t \in \mathcal{P}_t} p_{i,t}.
+\label{eq:bounds}
+\end{equation}
+The interval width $U_{i,t}-L_{i,t}$ serves as a direct uncertainty measure, and aggregate uncertainty can be
+summarized via average widths or feasible-set volume proxies.
+
+\paragraph{Point estimates within the feasible set.}
+To obtain a representative point estimate without injecting undue bias, we select $\hat{\mathbf{p}}_t$ by the
+maximum-entropy principle \cite{PenfieldMaxEntNotes},
+\begin{equation}
+\hat{\mathbf{p}}_t
+= \arg\max_{\mathbf{p}_t \in \mathcal{P}_t}
+\Bigl( - \sum_{i\in\mathcal{I}_t} p_{i,t}\log p_{i,t} \Bigr).
+\label{eq:maxent}
+\end{equation}
+This yields the least-informative distribution consistent with the observed constraints, while preserving full
+transparency of what the data can and cannot determine.

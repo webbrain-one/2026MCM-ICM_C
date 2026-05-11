@@ -1,0 +1,321 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.20000,0.45000,0.70000}%
+\definecolor{mycolor2}{rgb}{0.10000,0.45000,0.18000}%
+\definecolor{mycolor3}{rgb}{0.85098,0.85098,0.85098}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=5.2in,
+height=3.185in,
+at={(0in,0in)},
+scale only axis,
+separate axis lines,
+every outer x axis line/.append style={black},
+every x tick label/.append style={font=\color{black}},
+every x tick/.append style={black},
+xmin=4,
+xmax=16,
+tick align=outside,
+xlabel={Active Contestants},
+every outer y axis line/.append style={black},
+every y tick label/.append style={font=\color{black}},
+every y tick/.append style={black},
+ymin=0,
+ymax=1,
+ylabel={Conflict Probability},
+axis background/.style={fill=white},
+title style={font=\color{mycolor3}},
+title={Conflict vs Field Size},
+xmajorgrids,
+xminorgrids,
+ymajorgrids,
+yminorgrids,
+grid style={black, opacity=0.08},
+minor grid style={opacity=0.05}
+]
+\addplot[only marks, mark=*, mark options={}, mark size=1.0607pt, color=mycolor1, fill=mycolor1, forget plot] table[row sep=crcr]{%
+x	y\\
+6	1\\
+5	0\\
+4	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+11	0\\
+10	1\\
+9	0\\
+8	0\\
+7	1\\
+5	0\\
+4	0\\
+11	1\\
+10	1\\
+9	1\\
+8	0\\
+7	1\\
+6	0\\
+5	0\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	1\\
+6	0\\
+5	0\\
+4	0\\
+12	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+5	1\\
+4	0\\
+13	0\\
+11	0\\
+9	0\\
+8	1\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+13	1\\
+12	0\\
+11	0\\
+9	1\\
+8	0\\
+7	0\\
+6	0\\
+5	1\\
+4	0\\
+16	0\\
+14	0\\
+13	0\\
+11	0\\
+10	0\\
+9	0\\
+7	0\\
+5	0\\
+4	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	1\\
+5	0\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	1\\
+6	0\\
+5	0\\
+4	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	1\\
+5	1\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+4	1\\
+13	0\\
+12	0\\
+11	0\\
+9	0\\
+8	1\\
+7	0\\
+5	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	1\\
+8	0\\
+7	0\\
+6	1\\
+5	0\\
+4	0\\
+11	0\\
+9	1\\
+8	0\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+13	0\\
+12	0\\
+11	0\\
+10	1\\
+9	1\\
+8	0\\
+7	0\\
+6	0\\
+5	0\\
+4	0\\
+12	1\\
+11	0\\
+10	1\\
+9	1\\
+8	0\\
+7	1\\
+6	0\\
+4	0\\
+13	0\\
+10	0\\
+9	0\\
+8	0\\
+7	0\\
+6	1\\
+4	0\\
+12	0\\
+11	0\\
+10	1\\
+9	0\\
+8	0\\
+6	1\\
+5	0\\
+13	0\\
+12	0\\
+11	0\\
+9	0\\
+8	0\\
+7	1\\
+6	0\\
+5	1\\
+4	0\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	1\\
+7	0\\
+5	0\\
+4	0\\
+13	0\\
+11	0\\
+10	0\\
+9	0\\
+8	0\\
+6	0\\
+5	1\\
+4	0\\
+10	0\\
+8	0\\
+6	0\\
+13	0\\
+12	0\\
+11	0\\
+10	1\\
+9	1\\
+8	0\\
+6	0\\
+12	1\\
+10	0\\
+9	1\\
+8	1\\
+7	1\\
+6	0\\
+5	0\\
+15	0\\
+14	0\\
+13	0\\
+12	0\\
+11	0\\
+10	0\\
+8	0\\
+7	0\\
+6	0\\
+15	0\\
+14	1\\
+13	0\\
+11	1\\
+10	0\\
+9	0\\
+8	0\\
+6	0\\
+16	0\\
+15	1\\
+14	0\\
+13	0\\
+12	0\\
+10	0\\
+9	0\\
+8	0\\
+6	0\\
+14	0\\
+13	1\\
+12	0\\
+11	0\\
+10	0\\
+9	0\\
+8	1\\
+7	1\\
+6	0\\
+13	1\\
+11	0\\
+9	0\\
+8	0\\
+7	0\\
+6	0\\
+14	0\\
+12	0\\
+11	1\\
+10	0\\
+9	1\\
+8	0\\
+7	0\\
+6	0\\
+};
+\addplot [color=mycolor2, line width=2.0pt, forget plot]
+  table[row sep=crcr]{%
+4.75	0.130434782608695\\
+6.25	0.199999999999999\\
+7.75	0.220338983050848\\
+9.25	0.290322580645162\\
+10.75	0.166666666666666\\
+12.25	0.105263157894736\\
+13.75	0.199999999999999\\
+15.25	0.199999999999999\\
+};
+\end{axis}
+\end{tikzpicture}%

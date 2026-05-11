@@ -1,0 +1,184 @@
+% Ensure this line is the first line of this file
+\section{Voting Mechanism Audit via Counterfactual Analysis}
+\label{sec:model2}
+
+\subsection{Week-by-Week Counterfactual Simulator (Rule Definitions)}
+\textbf{Goal.} To compare voting rules fairly, we build a week-by-week counterfactual simulator. For each week
+$(s,t)$ we keep the same active contestant set and the observed judges' totals $J_{i,s,t}$, then plug in the
+estimated fan shares $F_{i,s,t}$ (from Section~\ref{sec:model1_fanvote}) to recompute who would be eliminated
+under alternative rules. This week-level design avoids speculative full-season replays that would require
+guessing future judge scores after an alternate elimination.
+
+\noindent\textbf{Ranking convention.} Within each week, we use ranks with worst $=1$ and best $=n_{s,t}$.
+Ties are averaged. Larger combined scores indicate better standing.
+
+Let $r_J(i)$ and $r_F(i)$ be the within-week ranks of $J_i$ and $F_i$, respectively (we drop $(s,t)$ for clarity).
+Table~\ref{tab:rule_definitions_compact} summarizes the three rules.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Three elimination rules evaluated in our counterfactual simulator.}
+\label{tab:rule_definitions_compact}
+\begin{tabularx}{\linewidth}{p{0.23\linewidth} X p{0.25\linewidth}}
+\toprule
+\rowcolor{HeaderGreen}\textbf{Rule} & \textbf{Combined score (for each $i$)} & \textbf{Elimination decision} \\
+\midrule
+
+\textbf{Rank Method} &
+$\displaystyle S^{A}_i = r_J(i) + r_F(i)$
+&
+$\displaystyle i^{A}_{\mathrm{elim}}=\arg\min_{i} S^{A}_i$ \\[0.35em]
+
+\textbf{Percentage Method (50--50)} &
+$\displaystyle S^{B}_i=\frac{1}{2}\cdot\frac{J_i}{\sum_{k}J_k}
+\;+\;\frac{1}{2}\cdot F_i$
+&
+$\displaystyle i^{B}_{\mathrm{elim}}=\arg\min_{i} S^{B}_i$ \\[0.35em]
+
+\textbf{Judges' Save (Bottom2)} &
+Compute $S^{B}_i$ first; let $\mathcal{B}$ be the two smallest $S^{B}_i$ values.
+&
+$\displaystyle i^{C}_{\mathrm{elim}}=\arg\min_{i\in\mathcal{B}} J_i$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.35em}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Notes.}
+(1) $F_i$ is a share, so $\sum_i F_i=1$ within each week.
+(2) If a Bottom2 tie occurs, we break ties deterministically using smaller $F_i$ to keep results reproducible.
+\end{minipage}
+\end{table}
+
+
+\subsection{Key Evidence of Fan Amplification (Simple, Quantitative, and Comparable)}
+We report two complementary diagnostics that are easy to interpret and directly tied to rule behavior.
+
+\paragraph{Fan bias coefficient.}
+For each week, we compute the Spearman correlation between the combined score and estimated fan share:
+\[
+\rho_{\mathrm{fan}}=\mathrm{Spearman}\!\left(\{S_i\},\ \{F_i\}\right).
+\]
+A larger $\rho_{\mathrm{fan}}$ means the rule is more aligned with fan votes (i.e., popularity has more influence).
+
+\paragraph{Conflict weeks.}
+A \textbf{conflict week} is a week where Rank and Percentage eliminate different contestants under the same
+inputs. This captures outcome-level differences that correlations alone can miss.
+
+\vspace{0.2em}
+\noindent\textbf{Across all $N=264$ weeks, we find:}
+\begin{itemize}
+    \item \textbf{Higher fan alignment under Percentage:} average $\rho_{\text{fan}}$ is $0.778$ (Percentage) vs.\ $0.699$ (Rank).
+    \item \textbf{Meaningful outcome disagreement:} Rank and Percentage conflict in $50/264$ weeks ($18.94\%$).
+    \item \textbf{Directional evidence in conflicts:} in \emph{all} conflict weeks, Percentage saves the contestant with the higher fan share (100\% directionality).
+\end{itemize}
+
+\noindent\textbf{Visual diagnostics.}
+Fig.~\ref{fig:sec5_corr_scatter} compares weekly fan-alignment under the two rules (points above the diagonal favor Percentage).
+Fig.~\ref{fig:sec5_corr_diff_hist} summarizes the weekly gap
+$\Delta\rho=\rho^{\text{pct}}_{\text{fan}}-\rho^{\text{rank}}_{\text{fan}}$.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec5_fig01_corr_scatter.tikz}{%
+  \input{sec5_fig01_corr_scatter.tikz}%
+}{%
+  \IfFileExists{figs_sec5_candidates/sec5_fig01_corr_scatter.tikz}{%
+    \input{figs_sec5_candidates/sec5_fig01_corr_scatter.tikz}%
+  }{%
+    \fbox{\parbox{0.85\linewidth}{\centering Missing file: sec5\_fig01\_corr\_scatter.tikz}}%
+  }%
+}
+\caption{Weekly fan-alignment: Rank vs Percentage (each point is a week).}
+\label{fig:sec5_corr_scatter}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec5_fig02_corr_diff_hist.tikz}{%
+  \input{sec5_fig02_corr_diff_hist.tikz}%
+}{%
+  \IfFileExists{figs_sec5_candidates/sec5_fig02_corr_diff_hist.tikz}{%
+    \input{figs_sec5_candidates/sec5_fig02_corr_diff_hist.tikz}%
+  }{%
+    \fbox{\parbox{0.85\linewidth}{\centering Missing file: sec5\_fig02\_corr\_diff\_hist.tikz}}%
+  }%
+}
+\caption{Distribution of weekly alignment gap $\Delta\rho$ (Percent minus Rank).}
+\label{fig:sec5_corr_diff_hist}
+\end{figure}
+
+\paragraph{Season-level summary (visual check).}
+We define the season-level gap $\Delta\rho_s=\overline{\rho}^{\text{pct}}_s-\overline{\rho}^{\text{rank}}_s$,
+where $\overline{\rho}_s$ is the mean weekly fan-alignment within season $s$.
+Fig.~\ref{fig:sec5_gap_by_season} shows that Percentage is more fan-aligned in most seasons.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec5_fig04_corr_by_season.tikz}{%
+  \input{sec5_fig04_corr_by_season.tikz}%
+}{%
+  \IfFileExists{figs_sec5_candidates/sec5_fig04_corr_by_season.tikz}{%
+    \input{figs_sec5_candidates/sec5_fig04_corr_by_season.tikz}%
+  }{%
+    \fbox{\parbox{0.85\linewidth}{\centering Missing file: sec5\_fig04\_corr\_by\_season.tikz}}%
+  }%
+}
+\caption{Season-level fan-alignment gap $\Delta\rho_s$ (Percent minus Rank).}
+\label{fig:sec5_gap_by_season}
+\end{figure}
+
+
+\subsection{Why Percentage Flips Eliminations: ``Variance Engulfing'' (Intuitive Explanation)}
+Conflict weeks exhibit a practical pattern: judges' totals are often relatively compressed (small spread), while
+fan shares can be much more uneven (large spread). Because the Percentage Method adds two shares directly, a
+moderate fan-vote gap can offset a large deficit in judges' scores, flipping the elimination. We refer to this
+mechanism as \textbf{Variance Engulfing}.
+
+\noindent\textbf{Representative example (Season 1 Week 2).}
+Evander Holyfield had the worst judges' result in that week but a relatively strong estimated fan share
+($\sim 9.4\%$). Trista Sutter had a better judges' placement but a low fan share ($\sim 2.0\%$). Rank eliminates
+Evander because the last-place judges rank carries decisive weight after rank normalization. Percentage eliminates
+Trista because the $\sim 7.4$ percentage-point fan gap dominates the combined share.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{sec5_fig09_example_week_S1W2_bars.tikz}{%
+  \input{sec5_fig09_example_week_S1W2_bars.tikz}%
+}{%
+  \IfFileExists{figs_sec5_candidates/sec5_fig09_example_week_S1W2_bars.tikz}{%
+    \input{figs_sec5_candidates/sec5_fig09_example_week_S1W2_bars.tikz}%
+  }{%
+    \fbox{\parbox{0.85\linewidth}{\centering Missing file: sec5\_fig09\_example\_week\_S1W2\_bars.tikz}}%
+  }%
+}
+\caption{Example week (S1W2): judges' percent vs fan share illustrating ``variance engulfing.''}
+\label{fig:sec5_example_week}
+\end{figure}
+
+
+\subsection{Controversial Figures: What Changes Under Alternative Rules?}
+To avoid purely anecdotal discussion, we ran the same week-by-week counterfactual protocol for four frequently
+debated contestants. The results can be summarized succinctly:
+
+\begin{itemize}
+    \item \textbf{Billy Ray Cyrus (S4):} under Rank and under Judges' Save, he would exit earlier, suggesting survival benefited from Percentage-style aggregation.
+    \item \textbf{Jerry Rice (S2) and Bristol Palin (S11):} outcomes remain broadly stable under the tested rules, consistent with non-pathological trajectories.
+    \item \textbf{Bobby Bones (S27):} remains safe under all tested standard rules because he rarely enters Bottom2; therefore Judges' Save is not activated and cannot correct the outcome.
+\end{itemize}
+
+
+\subsection{Policy Recommendation (Based on the Simulator Evidence)}
+Based on the diagnostics above, we recommend a two-step reform:
+
+\begin{enumerate}
+    \item \textbf{Return to Rank aggregation (baseline fix).}
+    This reduces structural fan amplification (lower $\rho_{\text{fan}}$) and lowers conflict-driven flips.
+    \item \textbf{Strengthen judge intervention beyond Bottom2 when needed.}
+    Since Bottom2-based Judges' Save may never activate for extreme fan-support cases, expanding the review pool
+    (e.g., Bottom3) increases the chance that judge review can meaningfully operate.
+\end{enumerate}

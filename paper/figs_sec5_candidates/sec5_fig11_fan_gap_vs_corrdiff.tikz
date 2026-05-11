@@ -1,0 +1,74 @@
+% Auto-generated candidate figure
+\definecolor{Sec5Blue}{HTML}{2F6DB3}
+\definecolor{Sec5Teal}{HTML}{5FBFA7}
+\definecolor{Sec5Green}{HTML}{2E7D59}
+\definecolor{Sec5Light}{HTML}{CFEAD9}
+\definecolor{Sec5Gray}{HTML}{4D4D4D}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=0.52\linewidth,
+  xlabel={Fan gap in conflict weeks},
+  ylabel={$\Delta\rho$},
+
+  axis background/.style={fill=white},
+  grid=major,
+  grid style={line width=.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\small},
+
+]
+\addplot+[only marks, mark=*, mark size=1.2pt, color=Sec5Teal, opacity=0.5] coordinates {
+(0.0740,0.3051)
+(0.0285,0.0133)
+(0.0979,0.1999)
+(0.0244,-0.1369)
+(0.0568,-0.1281)
+(0.0333,-0.1947)
+(0.0517,-0.1766)
+(0.0493,0.2857)
+(0.1501,0.4357)
+(0.0393,-0.0047)
+(0.0312,-0.0924)
+(0.0345,-0.0821)
+(0.1569,0.1279)
+(0.0791,0.1976)
+(0.1246,0.4915)
+(0.0614,0.4202)
+(0.1457,0.1340)
+(0.0816,0.4373)
+(0.0602,0.2627)
+(0.0527,0.1933)
+(0.0329,0.1236)
+(0.0509,-0.2077)
+(0.0325,0.0052)
+(0.0212,-0.1838)
+(0.0272,-0.0494)
+(0.0323,-0.0531)
+(0.0651,0.2143)
+(0.1095,0.5015)
+(0.0516,-0.1697)
+(0.1085,0.2022)
+(0.0517,0.0991)
+(0.1038,0.4357)
+(0.0475,0.3186)
+(0.1562,0.4357)
+(0.0711,-0.2054)
+(0.0412,0.1387)
+(0.0331,-0.3898)
+(0.0328,0.1888)
+(0.0357,-0.0464)
+(0.0479,0.3116)
+(0.0109,-0.1276)
+(0.0412,-0.1784)
+(0.0120,-0.3047)
+(0.0291,-0.3600)
+(0.0387,0.3494)
+(0.0476,0.0206)
+(0.0231,0.0670)
+(0.0385,-0.2852)
+(0.0642,0.0346)
+};
+\end{axis}
+\end{tikzpicture}

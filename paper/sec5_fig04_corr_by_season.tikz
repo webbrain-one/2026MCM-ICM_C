@@ -1,0 +1,76 @@
+% Figure: season-level fan-alignment gap (Percent minus Rank)
+% Requires: \usepackage{pgfplots} \pgfplotsset{compat=1.18}
+\definecolor{Sec5Pos}{HTML}{1B8A5A} % green
+\definecolor{Sec5Neg}{HTML}{1F5AA6} % blue
+\definecolor{Sec5Axis}{HTML}{333333}
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=0.45\linewidth,
+  ybar,
+  bar width=5.0pt,
+  xmin=0.5, xmax=34.5,
+  ymin=-0.20, ymax=0.50,
+  xlabel={Season},
+  ylabel={Fan-alignment gap},
+  xtick={1,5,10,15,20,25,30,34},
+  tick label style={font=\small, text=Sec5Axis},
+  label style={font=\small, text=Sec5Axis},
+  axis line style={line width=0.4pt, draw=Sec5Axis},
+  grid=major,
+  grid style={line width=0.2pt, draw=gray!20},
+  axis background/.style={fill=white},
+  legend style={draw=none, font=\small, at={(0.02,0.98)}, anchor=north west},
+]
+
+% Positive: Percent more fan-aligned
+\addplot+[fill=Sec5Pos, draw=Sec5Pos] coordinates {
+(1,0.4407)
+(2,0.1751)
+(3,0.1051)
+(5,0.1935)
+(6,0.1934)
+(7,0.0441)
+(8,0.0950)
+(9,0.0810)
+(10,0.0281)
+(11,0.2594)
+(12,0.0971)
+(13,0.0616)
+(14,0.0355)
+(15,0.1585)
+(16,0.0479)
+(17,0.0770)
+(18,0.3063)
+(20,0.0431)
+(21,0.1012)
+(22,0.0005)
+(23,0.1093)
+(24,0.1331)
+(25,0.0873)
+(26,0.1558)
+(28,0.1127)
+(29,0.0466)
+(30,0.0977)
+(33,0.2330)
+(34,0.0068)
+};
+\addlegendentry{$\Delta\rho_s>0$ (Percent more fan-aligned)}
+
+% Negative: Rank more fan-aligned
+\addplot+[fill=Sec5Neg, draw=Sec5Neg] coordinates {
+(4,-0.0869)
+(19,-0.0267)
+(27,-0.0416)
+(31,-0.1490)
+(32,-0.1547)
+};
+\addlegendentry{$\Delta\rho_s<0$ (Rank more fan-aligned)}
+
+% Zero line
+\addplot+[black, line width=0.4pt] coordinates {(0.5,0) (34.5,0)};
+
+\end{axis}
+\end{tikzpicture}
+

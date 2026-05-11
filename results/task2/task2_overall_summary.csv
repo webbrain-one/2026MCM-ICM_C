@@ -1,0 +1,2 @@
+weeks,corr_rank_mean,corr_pct_mean,corr_diff_mean,conflict_rate,conflict_weeks,percent_favors_conflict_rate,rank_favors_conflict_rate,tie_conflict_rate,mean_fan_gap_conflict
+264,0.6994054381481154,0.7780762519565996,0.0769767393959392,0.1893939393939394,50,1.0,0.0,0.0,0.06300016469503315

@@ -1,0 +1,43 @@
+% Auto-generated candidate figure
+\definecolor{Sec5Blue}{HTML}{2F6DB3}
+\definecolor{Sec5Teal}{HTML}{5FBFA7}
+\definecolor{Sec5Green}{HTML}{2E7D59}
+\definecolor{Sec5Light}{HTML}{CFEAD9}
+\definecolor{Sec5Gray}{HTML}{4D4D4D}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=0.50\linewidth,
+  ybar,
+  bar width=6pt,
+  xlabel={Fan gap in conflict weeks},
+  ylabel={Count},
+
+  axis background/.style={fill=white},
+  grid=major,
+  grid style={line width=.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\small},
+
+]
+\addplot+[draw=Sec5Green, fill=Sec5Light] coordinates {
+(0.0155,2)
+(0.0246,6)
+(0.0337,9)
+(0.0428,5)
+(0.0519,9)
+(0.0611,5)
+(0.0702,2)
+(0.0793,2)
+(0.0884,0)
+(0.0976,1)
+(0.1067,3)
+(0.1158,0)
+(0.1249,1)
+(0.1340,0)
+(0.1432,1)
+(0.1523,3)
+};
+\end{axis}
+\end{tikzpicture}

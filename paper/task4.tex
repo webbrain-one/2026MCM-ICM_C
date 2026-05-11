@@ -1,0 +1,202 @@
+\section{Impact of Pros and Celebrity Characteristics: Mixed-Effects Model}
+\label{sec:task4}
+
+\subsection{Data unit \& outcomes}
+To study how pros and celebrity traits affect performance, we form a week level pair panel indexed by season $s$, week $t$, celebrity $c$, and professional dancer $p$. The cleaned dataset provides the active pairs and their weekly judges total. To incorporate fan support, we merge the fan vote share estimates from Model I into this panel using season, week, and the celebrity identifier.
+
+We model two outcomes. For judges, we use the judges total standardized within each season and week, denoted judge z. For fans, we use the Model I point estimate from Model B and convert it to a relative vote share by multiplying by the number of active contestants in the same week, then take the logarithm to form fan rel. This makes weeks comparable as the field shrinks, and we standardize fan rel to unit variance for coefficient comparison.
+
+
+
+
+\subsection{Model specification}
+We use a compact mixed-effects model.
+Let $y_{it}$ denote the outcome for week $t$ and pair $i$ in season $s$.
+The pair is a celebrity and a professional dancer.
+The judges outcome is
+\begin{equation}
+ y^{J} = \beta_{0}^{J} + \mathbf{x}^{\top}\boldsymbol{\beta}^{J} + \alpha_{s} + u_{p} + u_{c} + \varepsilon,
+ \label{eq:judge_mixed}
+\end{equation}
+and the fans outcome is
+\begin{equation}
+ y^{F} = \beta_{0}^{F} + \mathbf{x}^{\top}\boldsymbol{\beta}^{F} + \alpha_{s} + u_{p} + u_{c} + \varepsilon.
+ \label{eq:fan_mixed}
+\end{equation}
+The variables and parameters used in Equations 4 and 5 are summarized in Table 7.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\caption{Key notations for the mixed effects model}
+\label{tab:notations_mixed_compact}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{0.22\linewidth}X}
+\toprule
+\rowcolor{HeaderGreen} \textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$s,t,i,c,p$ & Season, week, pair, celebrity, and professional dancer indices. \\
+$y^J, y^F$ & Judges outcome and fans outcome for a given season $s$, week $t$, and pair $i$. \\
+$\mathbf{x}$ & Covariate vector for the same pair week observation. \\
+$\beta_0^J, \beta_0^F$ & Fixed intercepts for judges and fans models. \\
+$\boldsymbol{\beta}^J, \boldsymbol{\beta}^F$ & Fixed effect coefficient vectors for judges and fans models. \\
+$\alpha_s$ & Season fixed effect. \\
+$u_p, u_c$ & Pro and celebrity random intercepts with mean zero. \\
+$\varepsilon$ & Week level disturbance term. \\
+$\widehat{p}_{stc}$ & Fan vote share estimate from Model I for celebrity $c$ in week $t$ of season $s$. \\
+$n_{\text{active},st}$ & Number of active contestants in week $t$ of season $s$. \\
+$fan\_rel$ & Log relative fan vote share from $\widehat{p}_{stc}$ and $n_{\text{active},st}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\FloatBarrier
+\subsection{Results aligned with Task 4 questions}
+We first summarize overall model fit to set the scale of effects.
+Table~\ref{tab:task4_fit} reports RMSE and $R^2$ for both outcomes.
+For each outcome, $R^2_{\text{cond}}$ is larger than $R^2_{\text{marg}}$.
+This means persistent differences across pros and celebrities explain a lot beyond observed covariates.
+
+\begin{table}[H]
+\centering
+\caption{Model fit summary for the mixed-effects specifications.}
+\label{tab:task4_fit}
+\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{HeaderGreen}
+Outcome & RMSE & $R^2_{\text{marg}}$ & $R^2_{\text{cond}}$ \\
+\midrule
+Judges & 0.6075 & 0.2376 & 0.6035 \\
+Fans   & 0.5740 & 0.1324 & 0.3202 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Professional dancer effects}
+The random effects $u_p$ quantify pro-specific net contributions after controlling for celebrity traits and season and week context.
+These estimates shrink toward zero when data are sparse, so rankings are more reliable for pros who appear in more weeks.
+In our results, pro effects are more pronounced for judges than for fans, which suggests pros influence judges' scores more strongly than they influence fan voting.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Fig_Task4_ProEffects_Combined.pdf}
+\caption{Professional dancer effects are stronger for judges than for fans}
+\label{fig:Task4_ProEffects_Combined}
+\end{figure}
+\FloatBarrier
+
+The Figure~\ref{fig:Task4_ProEffects_Combined} directly quantifies how much different pros matter, and it shows that pro effects are stronger for judges outcomes than for fans outcomes.
+
+\subsubsection{Celebrity characteristics}
+To assess whether measurable celebrity traits affect both judges outcomes and fan outcomes, we use the same covariate set in the two outcome equations and compare the direction and magnitude across outcomes.
+
+For age related effects, we standardize age to make coefficients comparable across variables. We find a negative age coefficient for both outcomes, suggesting that after controlling for season effects, older contestants tend to receive lower judges scores and attract weaker fan support.
+
+For industry background, we encode industry as indicator variables relative to a baseline category. We find that some categories are negative for both judges and fans, such as Model, while other categories are weaker or differ in direction across outcomes, indicating that industry effects can vary by evaluation channel.
+
+For competition context, we include the week covariate and the number of judges to capture systematic changes over the season. We find a negative week effect in both models, consistent with later weeks being harder on average and with fan support becoming more concentrated as the season progresses. In contrast, the num judges effect is smaller and less stable.
+
+Table~\ref{tab:task4_fixed_key} summarizes the key fixed effects with 95\% confidence intervals, and the full table is provided in Appendix A.
+
+\begin{table}[H]
+\centering
+\caption{Key fixed effects}
+\label{tab:task4_fixed_key}
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcc}
+\toprule
+\rowcolor{HeaderGreen}
+Variable & Judges: $\hat\beta$ & Fans: $\hat\beta$ \\
+\midrule
+Age & $-0.475$ [-0.547, -0.402] & $-0.254$ [-0.318, -0.190] \\
+Week & $-0.081$ [-0.093, -0.068] & $-0.122$ [-0.139, -0.105] \\
+Num of judges & $0.051$ [-0.054, 0.157] & $0.096$ [-0.041, 0.234] \\
+Model & $-0.543$ [-0.927, -0.159] & $-0.703$ [-1.059, -0.346] \\
+TV personality & $-0.438$ [-0.648, -0.229] & $-0.090$ [-0.275, 0.095] \\
+Athlete & $-0.264$ [-0.466, -0.061] & $0.008$ [-0.170, 0.186] \\
+Social media & $0.033$ [-0.462, 0.527] & $-0.246$ [-0.674, 0.181] \\
+Other & $-0.311$ [-0.591, -0.031] & $0.033$ [-0.218, 0.284] \\
+\bottomrule
+\end{tabular}
+\end{table}
+Comparing coefficients across outcomes shows that some traits move judges and fans in the same direction, while others differ in magnitude or direction, so the two outcomes do not respond in the same way to every characteristic.
+
+\subsubsection{Do impacts differ between judges and fans?}
+We compare judges outcomes and fan outcomes to assess whether the same characteristics act in the same way. Figure~\ref{fig:hexbin_judge_fan} shows a clear positive association, so the two outcomes broadly move together. At the same time, the wide dispersion indicates that similar judges scores can correspond to very different fan support, so responses are not identical.
+
+Table~\ref{tab:task4_fixed_key} supports this pattern. Some traits align across outcomes, such as age being negative for both, while others differ in magnitude or direction. Pro random effects are also more pronounced for judges than for fans, reinforcing that the two mechanisms respond differently to certain factors.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/Fig20_hexbin_judge_fan_v1.pdf}{%
+  \includegraphics[width=0.70\linewidth]{figures/Fig20_hexbin_judge_fan_v1.pdf}%
+}{%
+  \IfFileExists{Fig20_hexbin_judge_fan_v1.pdf}{%
+    \includegraphics[width=0.70\linewidth]{Fig20_hexbin_judge_fan_v1.pdf}%
+  }{%
+    \fbox{\parbox{0.90\linewidth}{\centering Missing file: Fig20\_hexbin\_judge\_fan\_v1.pdf}}%
+  }%
+}
+\caption{Hexbin density plot of judges' standardized scores versus fan relative vote share.}
+\label{fig:hexbin_judge_fan}
+\end{figure}
+
+\ifdefined\FloatBarrier\FloatBarrier\fi
+
+
+
+\subsection{Robustness checks}
+We run two robustness variants to test whether our conclusions depend on outcome construction.
+First, we re-estimate the fan outcome using an alternative vote share estimate.
+Second, we standardize judges scores within each season rather than within each week.
+Across these variants, the main qualitative conclusions about age and key industry effects remain stable.
+
+\subsection{Season-blocked validation}
+To probe cross-season generalization, we perform season-blocked validation and report RMSE and elimination consistency by season.
+See Fig.~\ref{fig:season_rmse} and Fig.~\ref{fig:season_elim}.
+Performance varies across seasons, which indicates that model relationships are not fully stable over time.
+We interpret the mixed-effects models primarily as explanatory.
+They show what factors matter and how, rather than serving as pure prediction across unseen seasons.
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\IfFileExists{Fig1_season_cv_rmse_v3.pdf}{%
+  \includegraphics[width=\linewidth]{Fig1_season_cv_rmse_v3.pdf}%
+}{%
+  \input{Fig1_season_cv_rmse_v3.tikz}%
+}
+\caption{Season-blocked validation by season. RMSE.}
+\label{fig:season_rmse}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\IfFileExists{Fig2_season_cv_elim_v3.pdf}{%
+  \includegraphics[width=\linewidth]{Fig2_season_cv_elim_v3.pdf}%
+}{%
+  \input{Fig2_season_cv_elim_v3.tikz}%
+}
+\caption{Season-blocked validation by season. Elimination consistency.}
+\label{fig:season_elim}
+\end{minipage}
+\end{figure}
+
+
+\subsection{Limitations}
+Fan votes are estimates and thus subject to measurement error.
+Unobserved factors such as social media activity, storyline effects, and weekly theme difficulty are not included and may confound estimates.
+Pro assignment is not random, so pro effects should be interpreted as adjusted associations rather than causal impacts.
+
+\subsection{Takeaways for the competition outcome}
+Both measurable celebrity characteristics and persistent identity effects matter.
+Across outcomes, age and season progression are consistent signals, while some industry categories align judges and fans and others diverge.
+Pros matter more strongly for judges than for fans, so we model judges scores and fan votes separately when evaluating competition performance.

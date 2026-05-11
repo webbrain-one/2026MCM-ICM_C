@@ -1,0 +1,5 @@
+season,celebrity_name,weeks_active,rank_elim_weeks,pct_elim_weeks,save_elim_weeks,pct_bottom2_weeks,rank_elim_first_week,pct_elim_first_week,save_elim_first_week,rank_vs_pct_same_effect
+2,Jerry Rice,7,0,0,0,0,,,,True
+4,Billy Ray Cyrus,7,2,1,2,2,7.0,8.0,7.0,False
+11,Bristol Palin,9,0,0,0,0,,,,True
+27,Bobby Bones,7,0,0,0,0,,,,True
